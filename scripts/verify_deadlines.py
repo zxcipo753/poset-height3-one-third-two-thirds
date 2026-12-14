@@ -1,4 +1,4 @@
-"""Exact certificates for the simultaneous insertion of all minima."""
+"""Exact certificates for the simultaneous insertion of chosen minima."""
 
 from fractions import Fraction
 from itertools import combinations, permutations

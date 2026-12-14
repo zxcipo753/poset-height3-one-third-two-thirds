@@ -60,18 +60,33 @@ def small():
 
 
 def endpoints():
+    expected = {
+        9: (17, Fraction(9, 38), 10, Fraction(905, 2394), Fraction(1, 63)),
+        10: (19, Fraction(5, 21), 11, Fraction(319, 840), Fraction(41, 420)),
+    }
     for amount in (9, 10):
         size = 2 * amount - 1
         rate = Fraction(size + 1, 4 * (size + 2))
-        maximum = Fraction(0)
+        allowances = []
         for missing in range(size):
             mean = Fraction(missing, size + 1)
             square = Fraction(missing * (missing + 1), (size + 1) * (size + 2))
             price = Fraction(missing, size - missing)
-            require(square <= rate * price, 'interior moment')
-            maximum = max(maximum, mean + square / 2 - rate * price)
-        require(rate * (size - amount) + 2 * maximum <= Fraction(amount - 1, 3), 'endpoint moment')
-        print('Antichain', amount, 'endpoint allowance', maximum)
+            if square > rate * price:
+                raise RuntimeError('interior moment', size, missing)
+            allowances.append(mean + square / 2 - rate * price)
+        maximum = max(allowances)
+        if allowances.count(maximum) != 1:
+            raise RuntimeError('nonunique endpoint maximizer', size)
+        r_max = allowances.index(maximum)
+        slack = Fraction(amount - 1, 3) - rate * (size - amount) - 2 * maximum
+        row = (size, rate, r_max, maximum, slack)
+        if slack <= 0:
+            raise RuntimeError('nonpositive endpoint slack', row)
+        target = expected.get(amount)
+        if row != target:
+            raise RuntimeError('endpoint row mismatch', row, target)
+        print('Antichain', amount, '(N, c, r_max, M_N, slack) =', row)
     require(Fraction(8, 4) + Fraction(5, 6) > Fraction(8, 3), 'coarse bound should fail for nine')
     total, before = suite['counts']((0, 0, 1, 1))
     require(3 * before[1][0] < total, 'two vertices in four positions are insufficient')

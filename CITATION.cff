@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation below."
 title: "Balanced pairs in posets of height at most three and in prescribed antichains"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-15"
 repository-code: "https://github.com/zxcipo753/poset-height3-one-third-two-thirds"
 authors:
@@ -36,5 +36,5 @@ preferred-citation:
       email: "qianpeng@student.unimelb.edu.au"
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  version: "1.0.0"
+  version: "1.1.0"
   url: "https://github.com/zxcipo753/poset-height3-one-third-two-thirds"

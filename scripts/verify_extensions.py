@@ -1,4 +1,4 @@
-"""Exact finite checks for the claims in PROOF.md. No third-party dependencies."""
+"""Exact extension counts and small-order checks for the paper (main.tex)."""
 
 from functools import lru_cache
 from itertools import permutations
