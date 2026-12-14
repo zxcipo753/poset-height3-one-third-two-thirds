@@ -1,0 +1,2019 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Balanced pairs in posets of height at most three and in prescribed antichains},
+  pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={linear extensions, balanced pairs, antichains, order polytopes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\chi}
+\newcommand{\inc}{\parallel}
+\newcommand{\diff}{\setminus}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\de}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ext}{\mathcal L}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\tord}{<_{T}}
+\newcommand{\file}[1]{\texttt{verify\_#1.py}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlist{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+
+\title{Balanced pairs in posets of height at most three\\
+and in prescribed antichains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the \(1/3\)--\(2/3\) conjecture for every finite non-chain poset of
+height at most three. At arbitrary height we show that a prescribed
+antichain of size \(h\ge2\) contains a balanced pair whenever the ranks
+available to its members lie in a common interval of at most \(2h-1\)
+positions. The proof bounds the sum of comparison biases along a fixed
+ordering of the antichain. For small intervals we use exact inequalities
+for reinsertion after two deletions. At height three a radial inequality
+for the order polytope and simultaneous insertion of minimal elements
+reduce the problem to \(27\,514\) incidence patterns on at most ten
+vertices. We also treat a chain together with a weak order, one-element
+extensions of series-parallel orders, and a one-sided bound on
+incomparability degrees. All finite certificates use integer or rational
+arithmetic.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose that a finite poset \(P\) records the comparisons already known
+about a list of \(n\) objects. An additional comparison splits the possible
+total orders into two classes. Can one choose it so that each class
+contains at least a third of the orders? Write \(\ext(P)\) for the linear
+extensions of \(P\), let \(e(P)=|\ext(P)|\), and choose \(L\) uniformly
+from \(\ext(P)\). We use \(x<y\) for the strict relation in \(P\),
+\(x\inc y\) for incomparability, and \(x\prec y\) for precedence in \(L\).
+A pair is \emph{balanced} if
+\[
+                  \frac13\le p(x,y):=\Prob(x\prec y)\le\frac23 .
+\]
+Such a pair is necessarily incomparable. Both endpoints matter already
+for the disjoint union of a two-element chain and a singleton, which has
+three extensions.
+
+The \(1/3\)--\(2/3\) conjecture, associated with Kislitsyn~\cite{Kis},
+Fredman~\cite{Fredman} and Linial~\cite{Linial}, asks for a balanced pair
+in every finite non-chain. Kahn and Saks~\cite{KS} obtained a universal
+lower bound for the smaller class as a fraction of all extensions.
+Brightwell, Felsner and Trotter~\cite{BFT} improved it to
+\((5-\sqrt5)/10\), and Aires, Chan, Pak and Panova~\cite{ACPP} improved
+that bound further. For the history and special cases see
+Chan and Pak~\cite[\S13]{CP}. We use height to count the \emph{elements}
+of a longest chain. Width is the size of a largest antichain.
+
+\begin{theorem}[Height at most three]\label{thm:height}
+Every finite non-chain poset with no four-element chain contains a
+balanced pair.
+\end{theorem}
+
+Our second result lets us prescribe where to find the pair. Put
+\[
+ D(v)=\{u\in P:u<v\},\qquad U(v)=\{u\in P:u>v\}.
+\]
+The earliest and latest possible ranks of \(v\) are \(|D(v)|+1\) and
+\(n-|U(v)|\), respectively. For the first, list the ideal \(D(v)\) in
+any extension order and then \(v\), and complete the extension. The
+second follows by reversal. Thus the smallest interval containing all
+possible ranks of all elements of a nonempty set \(S\) has endpoints
+\(\ell+1,n-u\), where \(\ell=\min_{v\in S}|D(v)|\) and
+\(u=\min_{v\in S}|U(v)|\).
+
+\begin{theorem}[Prescribed antichains]\label{thm:dense}
+Let \(S\) be an antichain of size \(h\ge2\) in an \(n\)-element poset of
+arbitrary height. If
+\begin{equation}\label{eq:dense}
+           n-\min_{v\in S}|D(v)|-\min_{v\in S}|U(v)|\le 2h-1 ,
+\end{equation}
+then some distinct \(x,y\in S\) satisfy \(1/3\le p(x,y)\le2/3\).
+The two minima may be attained at different elements.
+\end{theorem}
+
+For example, on five elements take the order generated by \(a<x\),
+\(a<z\), \(y<b\) and \(z<b\). In \(S=\{x,y,z\}\) only \(y\)
+minimizes the number of predecessors and only \(x\) minimizes the
+number of successors. The common interval has length \(5=2h-1\).
+In particular the theorem applies to any antichain containing more
+than half of \(P\). Remark~\ref{rem:boundary} shows why equality
+with one half can fail.
+
+\subsection{Finite orders and asymptotic bounds}
+
+Linial~\cite{Linial} proved the width-two case and Trotter, Gehrlein
+and Fishburn~\cite{TGF} proved the height-two case. Friedman~\cite{Friedman}
+proved that each fixed height bound suffices for all sufficiently large
+orders. In particular, the following consequence of
+Theorem~\ref{thm:height} was already available from Friedman's theorem.
+
+\begin{corollary}\label{cor:typical}
+The proportion of labeled posets on \(\{1,\ldots,n\}\) containing a
+balanced pair tends to one as \(n\to\infty\).
+\end{corollary}
+\begin{proof}
+By the Kleitman--Rothschild theorem~\cite{KR}, a uniformly chosen
+labeled poset admits a partition into three antichain layers with
+probability tending to one. A chain meets each layer at most once,
+and for \(n>3\) such a poset cannot be a chain. Apply
+Theorem~\ref{thm:height}.
+\end{proof}
+
+The issue at height three is uniformity in \(n\). Peczarski's
+gold partition results~\cite{Pec06} include orders through eleven
+elements. Gupta's census~\cite{Gupta} gives balance through fourteen.
+Correia~\cite{Correia} reports the height-three result for \(n\ge53\)
+without isolated elements and for \(n\ge54\) in general. A smallest
+counterexample has no isolated element, as we show in
+Section~\ref{sec:finish}. Thus the census and those cutoffs leave
+\(15\le n\le52\) for a smallest counterexample. Our proof covers all
+sizes, including this interval. Its finite checks are self-contained
+and use neither an external census nor a large-order threshold.
+
+For the prescribed set, let \(H(S)\) be the span of the \emph{mean}
+ranks of its elements. Proposition~6.2 of Aires, Chan, Pak and
+Panova~\cite{ACPP} gives a pair in \(S\) whose smaller comparison
+probability is at least
+\[
+               e^{-1}-4\sqrt3\,H(S)/h^2 .
+\]
+Under~\eqref{eq:dense}, \(H(S)\le n-\ell-u-1\le2h-2\), so the
+proposition already suffices for \(h\ge401\). For height at most three,
+grouping vertices by the length of a longest chain ending there gives
+an antichain of size at least \(n/3\). Using \(H(S)\le n-1\) then
+suffices for \(n\ge1804\). Both numerical cutoffs follow by substitution
+using \(e<2.718282\), \(\sqrt3<1.732051\) and the decrease of
+\((z-1)/z^2\) for \(z\ge2\). The first estimate follows by summing
+the exponential series through \(1/10!\) and bounding the tail by
+\(12/(11\cdot11!)\). See also Aires~\cite[Corollary~5]{Aires} for
+asymptotic results on prescribed antichains. Theorem~\ref{thm:dense}
+covers the full finite range down to \(h=2\).
+
+Bai and Chan~\cite[Theorems~1.2--1.4]{BC} treat widths at most five
+and at least thirty, and give a conditional finite reduction. A
+concurrent draft by Heilman~\cite{Heilman} proposes a computer-assisted
+proof for all finite non-chains. We use no part of that proposed
+proof. An existence theorem for the whole poset would still leave
+the location of a pair in a prescribed antichain to be addressed.
+
+\subsection{Outline of the proofs}
+
+If all pairs under consideration fail to be balanced, their favored
+directions form a total order. Along a fixed list in this order, each
+consecutive comparison has bias \(2p-1>1/3\). We bound the sum of
+these biases by telescoping the centers of the conditional intervals
+in the order polytope. Over short rank intervals the resulting error
+can be too large. We then delete two neighboring labels and keep track
+of the legal positions of each when the other is reinserted. The
+resulting inequalities telescope after averaging, even though successive
+comparisons use different conditioning. This proves
+Theorem~\ref{thm:dense} in Sections~\ref{sec:intervals}--\ref{sec:dense}.
+
+At height three the vertices in neither extreme layer form an antichain.
+The comparison sum then bounds its size in terms of the two outer layers.
+To bound the two extreme layers we prove that the geometric means of
+the upper endpoints for successive minima grow by a fixed factor.
+This gives a first bound of \(24\) on \(n\). Inserting several minima
+at once reduces it to \(17\). The short-interval inequalities then
+leave at most ten vertices, where we count extensions directly
+(Sections~\ref{sec:radial}--\ref{sec:finish}). The structural results in
+Section~\ref{sec:struct} are independent of these reductions.
+Section~\ref{sec:verification} records the scope of the finite checks.
+
+
+\section{Forced comparisons and extension counts}\label{sec:exchange}
+
+An ideal is a downward closed subset, and a filter is an upward closed
+subset. All restrictions of a poset carry the induced order. We use
+\(P-v\) for the restriction obtained by deleting \(v\). Duality reverses
+all comparisons and sends a uniform extension to a uniform extension.
+
+\begin{lemma}[Strict bias]\label{lem:order}
+If \(R\subseteq P\) contains no balanced pair, then
+\(x\tord y\) defined on \(R\) by \(p(x,y)>2/3\) is a total order
+extending the induced order.
+\end{lemma}
+\begin{proof}
+For each pair exactly one orientation has probability greater than
+\(2/3\). On a directed triangle the expected number of oriented edges
+realized by \(L\) would exceed two. No total order realizes all three.
+The absence of directed triangles implies transitivity, and each
+comparison of \(P\) has probability one.
+\end{proof}
+
+We call a non-chain \(P\) with no balanced pair a \emph{counterexample}.
+Except in the proof for prescribed sets, \(T\) will denote the order
+of Lemma~\ref{lem:order} on the entire counterexample.
+
+\begin{lemma}[First departure]\label{lem:fork}
+Let \(a\) end the longest initial chain of \(T\), and let \(b\) be the
+next element. The suffix beginning at \(b\) has at least three minimal
+elements. In particular every non-chain of width at most two has a
+balanced pair.
+\end{lemma}
+\begin{proof}
+All predecessors of \(b\) lie in the initial chain and form a proper
+initial segment, so \(a\inc b\). Let \(R\) consist of the elements
+after \(b\) in \(T\) incomparable with \(b\). When \(a\prec b\), any
+intervening element lies outside the initial chain and cannot be a
+successor of \(b\), hence belongs to \(R\). If \(a,b\) are consecutive
+in this order in \(L\), interchanging them injects these extensions
+into those with \(b\prec a\). Consequently
+\[
+ \Prob(\exists v\in R:\ v\prec b)\ \ge\ 1-2p(b,a)>1/3.
+\]
+This rules out an empty \(R\) and also a least element of \(R\), since
+that element alone would precede \(b\) throughout the event. A finite
+nonempty poset with a unique minimal element has a least element by
+descent. Thus \(R\) has at least two minimal elements. A predecessor
+in the suffix of either would itself be in \(R\), since being at or
+above \(b\) would contradict incomparability. These two elements and
+\(b\) are minimal in the suffix, so they form a three-element antichain.
+\end{proof}
+
+The following form of Zaguia's good-pair argument
+\cite[Definition~1 and Theorem~2]{Zag} will force comparisons even when
+the two elements have many common successors.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+In a counterexample, if \(x\inc y\), \(D(x)\subseteq D(y)\) and
+\(U(y)\diff U(x)\) is a chain, then \(x\tord y\). Dually, if
+\(x\inc y\), \(U(x)\subseteq U(y)\) and \(D(y)\diff D(x)\) is a
+chain, then \(y\tord x\). The empty set counts as a chain.
+\end{lemma}
+\begin{proof}
+List \(\{y\}\cup(U(y)\diff U(x))\) as \(y=y_1<\cdots<y_m\).
+Every \(y_i\) is incomparable with \(x\), since \(y_i<x\) would
+imply \(y<x\). Let \(p_i\) be the probability that exactly \(i\) of
+these elements precede \(x\). For \(i\ge1\) transpose \(y_i\) with
+\(x\) in this class of extensions. Every predecessor of \(x\)
+precedes \(y_i\). A successor of \(y_i\) between \(y_i\) and \(x\)
+would belong to \(U(y)\diff U(x)\) and give more than \(i\) elements
+of the list before \(x\). The transposition is therefore legal and
+injects class \(i\) into class \(i-1\). Hence \(p_0\ge\cdots\ge p_m\).
+If \(p_0<1/3\), the first partial sum reaching \(1/3\) is less than
+\(2/3\), so is proper and equals \(p(x,y_j)\) for some \(j\).
+Thus \(p_0=p(x,y)\ge1/3\), forcing \(x\tord y\). Reversal proves
+the second assertion.
+\end{proof}
+
+\subsection{Counting on ideals}\label{sec:counts}
+
+We give the two counting recurrences used below. A labeling is
+\emph{natural} if every precedence goes from a smaller to a larger
+label. Every finite order has such a labeling by successively removing
+a minimal element. All natural orders on labels \(0,\ldots,r-1\) are
+generated recursively by adjoining the last label above any ideal of
+the preceding order. Indeed its predecessor set must be an ideal,
+and this condition suffices for transitivity.
+
+For an ideal \(I\), put \(e_I=e(P|_I)\), and for \(i<j\) numerically
+let \(q_{ij}(I)\) count its extensions with \(j\prec i\), setting the
+count to zero if either label is absent. Set \(e_\varnothing=1\)
+and write \(\chi\) for an indicator. Partitioning by the last label gives
+\begin{align}
+ e_I&=\sum_{v\in\max I} e_{I-v},\nonumber\\
+ q_{ij}(I)&=\sum_{v\in\max I}
+ \left(q_{ij}(I-v)+\ind_{\{v=i,\ j\in I-v\}}e_{I-v}\right).
+ \label{eq:count}
+\end{align}
+Indeed the only new inversions on appending \(v\) involve larger
+labels already present. Here \(I-v=I\diff\{v\}\). The implementation
+keeps the original label indices, marking absent entries and dropping
+trailing absences. It stores the counts as digits in base \(2^{62}\),
+with \(q_{ij}\) in position \(j(j-1)/2+i\) starting from zero. The
+positions are disjoint, and all partial counts are nonnegative and at
+most \(20!<2^{62}\) in the supported range of at most twenty labels.
+There are no carries. A balanced pair is detected by the inclusive
+integer test \(e_I\le3q_{ij}(I)\le2e_I\).
+
+For the other recurrence take the directed graph of ideals with edges
+\(I\longrightarrow I\cup\{v\}\) whenever \(v\notin I\) and
+\(D(v)\subseteq I\). Count paths from \(\varnothing\) to \(I\)
+and from \(I\) to \(P\) by forward and backward addition, with
+endpoint counts one. Complete paths are extensions. On each edge
+adding \(y\) with \(x\in I\), multiply the first count at \(I\) by
+the second at \(I\cup\{y\}\). Summing these products counts every
+extension with \(x\prec y\) exactly once, at the step adding \(y\).
+
+\section{Comparison sums on an antichain}\label{sec:intervals}
+
+\subsection{The order polytope and deletion}
+
+Choose \(t=(t_v)_{v\in P}\) uniformly in Stanley's order
+polytope~\cite{Stanley}
+\[
+ \Op(P)=\{t\in[0,1]^P:t_v\le t_w\ \text{whenever }v<w\}.
+\]
+Sorting its coordinates gives a uniform extension. Indeed the cube
+is partitioned up to null ties into \(n!\) congruent simplices, of
+which the \(e(P)\) extension simplices comprise \(\Op(P)\). Given
+the extension, the sorted coordinates are uniform order statistics.
+Their \(n+1\) spacings, including the boundary spacings, have constant
+density on the simplex of positive vectors summing to one by the
+triangular change of variables. In particular
+\(\E(t_v\mid L)=\rank_L(v)/(n+1)\), with ranks starting at one.
+
+Define the lower endpoint, upper cap, length and mean reciprocal length by
+\begin{align*}
+ A_v&=\max\bigl(\{0\}\cup\{t_w:w<v\}\bigr),&
+ B_v&=\min\bigl(\{1\}\cup\{t_w:v<w\}\bigr),\\
+ H_v&=B_v-A_v,& \lambda_v&=\E(1/H_v).
+\end{align*}
+Given all coordinates off an antichain \(S\), the remaining coordinates
+are independent uniforms on their respective intervals \([A_v,B_v]\).
+The projection is the full order polytope of \(P\diff S\), since each
+predecessor of \(v\) is below each successor, and no internal relation
+couples the intervals. All lengths are positive almost surely. Slicing
+at one vertex, the fiber length cancels the reciprocal in the integral,
+giving
+\begin{equation}\label{eq:lambda}
+ \lambda_v=\frac{\vol_{n-1}\Op(P-v)}{\vol_n\Op(P)}
+          =n\,\frac{e(P-v)}{e(P)}.
+\end{equation}
+For a minimum \(v\), prepending \(v\) is a bijection from
+\(\ext(P-v)\) to the extensions beginning with \(v\). In particular
+\(\sum_{v\in\min P}\lambda_v=n\).
+
+
+\begin{lemma}[Antichain deletion inequality]\label{lem:budget}
+For every antichain \(S\),
+\[
+           \sum_{v\in S}e(P-v)\le e(P),
+  \qquad\text{equivalently}\qquad \sum_{v\in S}\lambda_v\le n .
+\]
+\end{lemma}
+\begin{proof}
+This is the inequality of Edelman, Hibi and Stanley~\cite{EHS} and
+Stachowiak~\cite{Sta}, also used in~\cite[Proposition~20.1]{BC}.
+We give a volume proof. In the exterior polytope let
+\(Q=\bigcup_{v\in S}D(v)\). This ideal is disjoint from every
+\(U(v)\) for \(v\in S\), by transitivity. For \(0<\eps<1\), send
+\(t_w\) to \((1-\eps)t_w\) on \(Q\) and to
+\((1-\eps)t_w+\eps\) on its complement in the exterior. The map
+is injective, preserves all required inequalities and has Jacobian
+\((1-\eps)^{n-|S|}\). Each length becomes
+\((1-\eps)H_v+\eps\), including when an endpoint is \(0\) or \(1\).
+
+The exterior density is proportional to \(\prod_{v\in S}H_v\).
+Integrating that product on the image, whose integral cannot exceed
+the original volume, gives
+\[
+ 1\ge(1-\eps)^n\E\prod_{v\in S}
+           \left(1+\frac{\eps}{(1-\eps)H_v}\right).
+\]
+Retaining just the nonnegative terms of degrees zero and one in
+\(\eps/(1-\eps)\) yields
+\[
+ \sum_{v\in S}\lambda_v\le
+ \frac{1-(1-\eps)^n}{\eps(1-\eps)^{n-1}}\longrightarrow n
+ \qquad(\eps\downarrow0).
+\]
+Equation~\eqref{eq:lambda} gives the counting form.
+\end{proof}
+
+\subsection{A comparison of two intervals}
+
+The centers of the intervals telescope along any ordered list. To use
+this observation we need an error estimate for a single comparison
+that becomes exact when either interval fills the unit interval.
+
+\begin{lemma}\label{lem:interval}
+Let \(X,Y\) be independent uniform draws on intervals \(I,J\subseteq[0,1]\)
+of lengths \(s,t>0\). Write \(d=\operatorname{center}(J)-
+\operatorname{center}(I)\) and \(p=\Prob(X<Y)\). Then
+\begin{equation}\label{eq:interval}
+                  |2p-1-2d|\le(1-s)(1-t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Interchanging the intervals negates the expression inside the absolute
+value. Assume \(d\ge0\) and put \(R=(s+t)/2\), \(E_0=(1-s)(1-t)\)
+and \(V=2p-1-2d\). Feasibility gives \(d\le1-R\).
+On containment, \(0\le d\le |s-t|/2\), integration over the shorter
+interval gives \(p=1/2+d/\max(s,t)\). Thus \(V\) increases from zero
+to its value at the containment boundary.
+
+For \(|s-t|/2\le d\le R\), the area where \(X\ge Y\) is a triangle
+of area \((R-d)^2/2\) in the rectangle of area \(st\). Hence
+\[
+ V=1-\frac{(R-d)^2}{st}-2d
+   =E_0-\frac{(R-d-st)^2}{st}.
+\]
+This proves the upper bound there and on containment. The expression
+is concave in \(d\), so its minimum is at an endpoint of the feasible
+range. At the inner endpoint it is nonnegative. If \(s+t\le1\)
+the outer endpoint is \(R\), with value \(1-s-t\ge0\).
+Otherwise it is \(1-R\), with value \((s+t-1)E_0/(st)\ge0\).
+Finally in the disjoint range \(R\le d\le1-R\), we have
+\(s+t-1\le V=1-2d\le1-s-t\), which lies within the asserted bounds.
+\end{proof}
+
+\begin{proposition}[A fixed ordered antichain]\label{prop:path}
+For any listing \(v_1,\ldots,v_k\) of an antichain, \(k\ge2\), put
+\(p_i=p(v_i,v_{i+1})\) and \(\delta_i=1-H_{v_i}\). Then
+\begin{align}
+ \sum_{i=1}^{k-1}(2p_i-1)
+ &\le \E\left(\delta_1+\delta_k+
+                       \sum_{i=1}^{k-1}\delta_i\delta_{i+1}\right)
+       \label{eq:center}\\
+ &\le \frac14\left(\sum_{i=1}^k\lambda_{v_i}-k\right)+\frac56
+ \le \frac{n-k}4+\frac56 .\label{eq:path}
+\end{align}
+\end{proposition}
+\begin{proof}
+Condition off the antichain and sum~\eqref{eq:interval} in the forward
+direction. The center of interval \(i\) lies between \(H_{v_i}/2\)
+and \(1-H_{v_i}/2\), so twice the difference of the last and first
+centers is at most \(\delta_1+\delta_k\). Averaging proves
+\eqref{eq:center}. Bound each product \(uv\) by \((u^2+v^2)/2\).
+For \(0\le d<1\) the required interior and endpoint bounds are
+\[
+ d^2\le\frac{d}{4(1-d)},\qquad
+ d+\frac{d^2}{2}\le\frac{d}{4(1-d)}+\frac5{12}.
+\]
+The first follows from \(4d(1-d)\le1\). Multiplying the slack in
+the second by \(12(1-d)\) gives
+\[
+ 5-14d+6d^2+6d^3
+ \ge \frac7{125}-\frac8{25}(d-3/5)+6(d-3/5)^2>0,
+\]
+by the tangent to the cubic term at \(3/5\) and completion of the
+square. Now \(\E[\delta_i/(1-\delta_i)]=\lambda_{v_i}-1\).
+Use Lemma~\ref{lem:budget} for the last inequality.
+\end{proof}
+
+In a counterexample, listing the antichain in \(T\)-order makes the
+left side of~\eqref{eq:center} strictly greater than \((k-1)/3\).
+Writing \(d_0=n-k\) and rearranging gives the useful bound
+\begin{equation}\label{eq:size}
+                         4n<7d_0+14.
+\end{equation}
+It holds trivially for \(k=0,1\). The upper estimates
+\eqref{eq:center}--\eqref{eq:path} hold without a bias assumption.
+
+
+\section{A balanced pair in a prescribed antichain}\label{sec:dense}
+
+Fix \(S\), \(h\) as in Theorem~\ref{thm:dense}. We may use any
+nonnegative integers \(\ell,u\) such that every member has at least
+\(\ell\) predecessors and \(u\) successors and \(n-\ell-u\le N=2h-1\).
+We require no common predecessor or successor. If there is no balanced
+pair in \(S\), Lemma~\ref{lem:order} on \(S\) supplies a fixed list
+\(v_0,\ldots,v_{h-1}\) with \(p(v_i,v_{i+1})>2/3\) on every edge.
+We work throughout with this same list.
+
+\subsection{Reduction to a common number of ranks}\label{sec:mix}
+
+Condition on the exact ordered words in the first \(\ell\) and last
+\(u\) positions of \(L\). They avoid \(S\) and are disjoint since
+\([\ell+1,n-u]\) contains all \(h\) marked ranks. Their sets are an
+ideal and a filter. Any extension of the induced remainder can be
+substituted between these two words, so it is conditionally uniform.
+Add \(r=N-(n-\ell-u)\) labeled isolated vertices to the remainder.
+Each old extension has \(\binom Nr r!=N!/(N-r)!\) lifts, hence the
+uniform law on the augmented order induces the desired uniform law.
+
+It follows that the vector of the original consecutive probabilities
+is an average of such vectors on \(N\)-element orders. We may apply
+any common linear upper bound for this list before averaging. Merely
+finding some balanced pair depending on the two exterior words would
+not justify this step.
+
+\subsection{Very short lists}\label{sec:small}
+For \(2\le h\le4\) the following table gives the maximum of
+\(\sum_{i=0}^{h-2}p(v_i,v_{i+1})\) on the augmented orders. The
+last column is the bound contradicted by strict bias after averaging.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(h\)&\(N\)&Patterns with splits&Maximum&\(2(h-1)/3\)\\
+\midrule
+2&3&8&\(2/3\)&\(2/3\)\\
+3&5&273&\(4/3\)&\(4/3\)\\
+4&7&\(37\,960\)&\(29/15\)&\(2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the complete enumeration used by \file{antichain}. Generate
+every naturally labeled order on the \(h-1\) exterior vertices as in
+Section~\ref{sec:counts}. Split its list at each of the \(h\) possible
+positions. For each marked label independently choose an ideal of
+the exterior contained in the left part as its predecessors and a
+filter contained in the right part as its successors. Require every
+chosen predecessor to be below every chosen successor. This enforces
+transitivity through the label, while the ideal and filter conditions
+give transitivity with the label at either end of a comparison chain.
+A path from one marked label through the exterior to another is
+impossible by the split. Repeated choices are allowed.
+
+Conversely the union of all marked predecessor sets is an exterior
+ideal disjoint from every marked successor set. List this ideal first
+in a natural exterior labeling, giving a split of the required kind.
+Neutral exterior vertices can cause repeated descriptions, which
+do not change the maximum. Insert the marked labels in the split in
+the prescribed order. For every such labeling compute
+\(Q=\sum_i(e(P)-q_{i',i'+1}(P))\) by~\eqref{eq:count}, where \(i'\)
+is the numerical label of \(v_i\) in the augmented order, denoted
+here by \(P\). The test is \(3Q\le2(h-1)e(P)\) and the reported
+maximum is that of \(Q/e(P)\). This exhausts the three cases.
+
+\subsection{Reinsertion intervals for two neighbors}\label{sec:slots}
+
+For \(5\le h\le8\) we work directly in the original order. A
+single deletion assigns a random interval to each marked vertex.
+Two deletions give the comparison probability on an edge. The
+important point is to recover the distribution of the first interval
+from the second calculation.
+
+Label an insertion slot by the number of entries preceding it minus
+\(\ell\). Delete \(v\in S\) from \(L\). Let \(I_v=I_v(L\diff\{v\})\)
+be the interval of legal reinsertion labels and \(L_v=|I_v|\).
+The legal positions are exactly those after the last predecessor and
+before the first successor, with the usual conventions at the two
+ends. Thus \(I_v\) is nonempty and lies in \([0,N-1]\), since the
+upper slot label is at most \(n-1-u-\ell\). Here and below slot
+intervals contain integers only. Every extension of \(P-v\) has
+\(L_v\) lifts, so
+\begin{equation}\label{eq:one}
+ \E(1/L_v)=\frac{e(P-v)}{e(P)}=\frac{\lambda_v}{n},
+ \qquad \sum_{v\in S}\E(1/L_v)\le1
+\end{equation}
+by Lemma~\ref{lem:budget}.
+
+Now condition on the word \(L\diff\{v,w\}\) for neighbors
+\(v=v_i,w=v_{i+1}\). Neither loses a predecessor or successor, so
+the individual insertion intervals \(I=[a,b]\), \(J=[c,d]\) in this
+word are contained in \([0,N-2]\). Set \(s=|I|,\ t=|J|\) and
+\[
+ D=st+|I\cap J|,\qquad
+ G=\#\{(i',j)\in I\times J:i'\le j\}.
+\]
+Each unequal pair of slots gives one lift and a common slot gives
+two, exactly one forward. Thus there are \(D\) equiprobable lifts
+and \(\Prob(v\prec w\mid L\diff\{v,w\})=G/D\).
+
+Inserting \(w\) at \(j\in J\) changes the interval of \(v\) to
+\[
+ I(j)=
+ \begin{cases}
+ [a+1,b+1]& j<a,\\
+ [a,b+1]& a\le j\le b,\\
+ [a,b]& j>b .
+ \end{cases}
+\]
+Indeed a slot splits into two precisely when hit, and later slots
+shift up one. The multiplicity of \(j\) is \(|I(j)|\). For example,
+with \(I=[0,0]\), \(J=[0,1]\) the two choices have probabilities
+\(2/3,1/3\). For any function \(f\) we obtain the marginal identity
+\begin{equation}\label{eq:marginal}
+ \E\!\left[f(I_v)\mid L\diff\{v,w\}\right]
+       =\frac1D\sum_{j\in J}|I(j)|f(I(j)).
+\end{equation}
+In particular the conditional means of \(1/L_v\) and \(1/L_w\) are
+\(t/D\) and \(s/D\), respectively. Write \(\E_{vw}\) for this
+conditional expectation.
+
+\subsection{Finite inequalities for the reinsertion intervals}
+
+\begin{lemma}[Slot inequalities]\label{lem:slots}
+For \(h=5,6,7,8\) and \(N=2h-1\), no listing of an antichain
+satisfying \(n-\ell-u\le N\) can have all its consecutive forward
+probabilities greater than \(2/3\).
+\end{lemma}
+\begin{proof}
+We assign an interval function \(f_i\) to each position of the list,
+with \(f_0=f_{h-1}=0\). These functions allow a surplus on one edge
+to be used on the next. For an interval \([a,b]\) put
+\(l=b-a+1\), \(M=a+b+1-N\). With the triple \((A_i,B_i',C_i')\)
+specified below, set
+\begin{equation}\label{eq:profile}
+ f_i([a,b])=\frac1{10\,000}
+     \left(A_i\frac M N+\frac{B_i'}l+C_i'\frac M{Nl}\right).
+\end{equation}
+Use edge constants \(\gamma_i,w_i\) and put
+\(\alpha_i=1\) if \(i=0\) and \(1/2\) otherwise,
+\(\beta_i=1\) if \(i=h-2\) and \(1/2\) otherwise. The finite
+inequality for every ordered pair \(I,J\) of nonempty intervals in
+\([0,N-2]\), on each edge \(i\), is
+\begin{equation}\label{eq:slot}
+ \gamma_i+w_i(3G/D-2)+\E_{vw} f_i(I_v)-\E_{vw} f_{i+1}(I_w)
+ \ \le\ N\frac{\alpha_i t+\beta_i s}{D}.
+\end{equation}
+
+Here are all the data. The first table starts at edge \(0\).
+Reflect each list about its midpoint to fill the \(h-1\) edges,
+using a central edge only once.
+\begin{center}
+\small
+\begin{tabular}{@{}cllr@{}}
+\toprule
+\(h\)&\(10\,000\gamma_i\)&\(10\,000w_i\)&\(10\,000(\sum_i\gamma_i-N)\)\\
+\midrule
+5&18242, 27161&25000, 34928&806\\
+6&12053, 30224, 30997&24648, 38387, 41969&5551\\
+7&11126, 29712, 30977&26267, 38860, 41369&13630\\
+8&11268, 27120, 31222, 31066&23870, 36642, 41027, 40906&20286\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the next table the triples start at vertex \(1\). At vertex
+\(h-1-i\) use \((A_i,-B_i',C_i')\). The central vertex, if present,
+has \(B_i'=0\).
+\begin{center}
+\small
+\begin{tabular}{@{}clllr@{}}
+\toprule
+\(h\)&\(i=1\)&\(i=2\)&\(i=3\)&Tests\\
+\midrule
+5&\((37708,2275,36304)\)&\((48951,0,8761)\)& &\(5\,184\)\\
+6&\((50880,-18091,0)\)&\((61729,-343,0)\)& &\(15\,125\)\\
+7&\((55593,-12802,0)\)&\((61623,-4450,0)\)&\((61623,0,0)\)&\(36\,504\)\\
+8&\((52085,-21438,0)\)&\((61828,-16348,0)\)&\((61828,-4969,0)\)&\(77\,175\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For clarity, the integer substitution in \file{slots} is as follows.
+Let \(R_i(I,J)\) be the dot product of the triple at \(i\) with
+\(\sum_{j\in J}(Ml,N,M)\), using \(l,M\) of \(I(j)\) in each
+summand. By~\eqref{eq:marginal} this is
+\(10\,000ND\,\E_{vw} f_i(I_v)\). Compute \(G\) by summing
+\(\max(0,d-\max(i',c)+1)\) over \(i'\in I\). For each of the
+\(\binom N2^2\) ordered interval pairs and each edge, the test is
+\begin{align*}
+ 2\bigl\{N\bigl[(10\,000\gamma_i)D
+       +(10\,000w_i)(3G-2D)\bigr]
+     &+R_i(I,J)-R_{i+1}(J,I)\bigr\}\\
+     &\le 10\,000 N^2(2\alpha_i t+2\beta_i s).
+\end{align*}
+This is precisely~\eqref{eq:slot} multiplied by \(2\cdot10\,000ND\).
+All \(133\,988\) tests hold.
+
+Finally average~\eqref{eq:slot} and sum over \(i\). At an internal
+vertex \(v_i\) the two terms involve the very same random interval
+\(I_{v_i}(L\diff\{v_i\})\). In particular,
+\[
+ \E\E_{v_{i-1}v_i}f_i(I_{v_i})
+   =\E f_i(I_{v_i})
+   =\E\E_{v_iv_{i+1}}f_i(I_{v_i}).
+\]
+The signed terms cancel. The two half coefficients on the right
+add to one at each internal vertex, and each endpoint has coefficient
+one. Thus
+\[
+ \sum_{i=0}^{h-2}\bigl(\gamma_i+w_i(3p(v_i,v_{i+1})-2)\bigr)
+       \le N\sum_{v\in S}\E(1/L_v)\le N
+\]
+by~\eqref{eq:one}. Since every \(w_i>0\) and \(\sum_i\gamma_i>N\),
+strict bias on every edge is impossible.
+\end{proof}
+
+
+\subsection{Longer lists and the two endpoint estimates}\label{sec:moments}
+
+For \(h\ge11\), apply Proposition~\ref{prop:path} on each augmented
+order of Section~\ref{sec:mix}. It gives
+\[
+ \sum_{i=0}^{h-2}(2p_i-1)
+    \le \frac{N-h}{4}+\frac56
+    =\frac{h-1}{4}+\frac56\le\frac{h-1}{3},
+ \qquad p_i=p(v_i,v_{i+1}).
+\]
+Averaging contradicts strict bias in the original law, including
+when \(h=11\).
+
+For \(h=9,10\) the final inequality just fails. We retain
+\eqref{eq:center} and improve the estimate on its expectation.
+In one augmented order condition further on a full extension.
+For a marked vertex the two endpoints of its interval have fixed
+ranks, allowing the virtual ranks \(0,N+1\). Their difference \(g\)
+is at least two because the vertex lies strictly between them. Thus
+\(H=H_v\) is the sum of \(g\) of the \(N+1\) uniform spacings. Put
+\(r=N+1-g\), so \(0\le r\le N-1\). If \(r=0\) then \(H=1\).
+For \(r>0\) the two groups of spacings have fixed sums \(H,1-H\).
+Scaling their simplices gives a density proportional to
+\(H^{g-1}(1-H)^{r-1}\) on \((0,1)\). Integration by parts gives
+\[
+ \int_0^1 z^{a-1}(1-z)^{b-1}\,\de z
+          =\frac{(a-1)!(b-1)!}{(a+b-1)!}
+\]
+for positive integers \(a,b\). Thus the conditional moments for
+\(\delta=1-H\) satisfy
+\begin{align*}
+ m_1(r)&=\E(\delta\mid L)=\frac r{N+1},\\
+ m_2(r)&=\E(\delta^2\mid L)=\frac{r(r+1)}{(N+1)(N+2)},\\
+ m_*(r)&=\E(1/H-1\mid L)=\frac r{N-r}.
+\end{align*}
+These hold also at \(r=0\), and \(g\ge2\) ensures integrability.
+For \(c=(N+1)/(4(N+2))\) we have \(m_2(r)\le c\,m_*(r)\)
+by \((r+1)(N-r)\le (N+1)^2/4\). The endpoint allowance is
+\[
+ M_N=\max_{0\le r\le N-1,\ r\in\mathbb Z}
+         \{m_1(r)+m_2(r)/2-c\,m_*(r)\}.
+\]
+Substitution of each integer in the indicated ranges gives the
+following exact values, also computed by \file{antichain}.
+\begin{center}
+\begin{tabular}{@{}rrcrcc@{}}
+\toprule
+\(h\)&\(N\)&\(c\)&Maximizing \(r\)&\(M_N\)&
+\((h-1)/3-c(N-h)-2M_N\)\\
+\midrule
+9&17&\(9/38\)&10&\(905/2394\)&\(1/63\)\\
+10&19&\(5/21\)&11&\(319/840\)&\(41/420\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bound each neighboring product in~\eqref{eq:center} by half the sum
+of the squares as before. The interior terms use \(m_2\), and the
+two endpoints use \(m_1+m_2/2\). Averaging over full extensions
+\emph{before} applying Lemma~\ref{lem:budget}, we obtain
+\[
+ \sum_{i=0}^{h-2}(2p_i-1)
+       \le c\sum_{v\in S}(\lambda_v-1)+2M_N
+       \le c(N-h)+2M_N < (h-1)/3 .
+\]
+No independence of the spacings for different vertices is needed.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:dense}]
+For \(2\le h\le4\) and \(h\ge9\) the bounds just proved on each
+augmented order survive the mixture of Section~\ref{sec:mix}. They
+contradict the strict lower bound on the fixed list. For
+\(5\le h\le8\), Lemma~\ref{lem:slots} gives the contradiction directly.
+\end{proof}
+
+\begin{remark}[The boundary and the scope of the criterion]\label{rem:boundary}
+For \(n=4\) let the only relations be \(0<2,0<3\), and take
+\(S=\{0,1\}\). The isolated element \(1\) has four equiprobable
+slots in either order of the other three vertices. Only the first
+precedes \(0\), so \(p(1,0)=1/4\). Thus the common length \(2h\)
+cannot replace \(2h-1\) uniformly in \(h\), even for a set occupying
+half the vertices.
+
+Conversely, a non-chain need not admit a set satisfying the criterion.
+For disjoint chains of lengths \(p,q\ge3\), every nonsingleton
+antichain consists of a cross pair, at ranks \(i,j\) in the two
+chains. Then
+\[
+ \ell+u=\min(i-1,j-1)+\min(p-i,q-j)\le\min(p,q)-1.
+\]
+The common rank interval has length at least \(\max(p,q)+1\ge4\),
+whereas \(2h-1=3\).
+\end{remark}
+
+\section{A radial inequality and bounds on the extreme layers}\label{sec:radial}
+
+The antichain bound controls a large middle layer. It gives less
+information when many elements are minimal or maximal. For minima
+the lower endpoints all vanish. This permits a comparison of the
+\emph{ratios} of the upper caps. We obtain a lower bound on the
+order size that grows exponentially with the number of minima.
+
+\subsection{The radial inequality}\label{sec:ratio}
+
+\begin{lemma}\label{lem:ratio}
+For \(x\inc y\), set \(X=t_x\), \(Y=t_y\) and
+\(F(r)=\Prob(Y<rX)\). Then \(F\) is differentiable at every \(r>0\)
+and
+\begin{equation}\label{eq:ratio}
+                         rF'(r)\ge F(r)(1-F(r)).
+\end{equation}
+In particular \(F(r)/(r(1-F(r)))\) is nondecreasing.
+\end{lemma}
+\begin{proof}
+Use the actual section-volume density \(\rho\) of \((X,Y)\), namely
+the \((n-2)\)-volume of the remaining fiber divided by
+\(\vol_n\Op(P)\), extended by zero off the square. It is bounded and
+strictly positive throughout the open square, including the diagonal.
+Indeed \(D(x)\cup D(y)\) is an ideal avoiding \(x,y\) and disjoint
+from both successor sets. Give its elements distinct coordinates
+strictly below both specified values in extension order. Give the
+remaining exterior elements distinct coordinates strictly above both,
+also in extension order. This gives an open set in the fiber. For
+\(n=2\) the density is constant on the square.
+
+For \(n>2\) the density is log-concave by the multiplicative
+Brunn--Minkowski inequality on the parallel fibers. We recall the
+needed volume argument to make this step explicit. For full-dimensional
+compact convex bodies \(K_0,K_1\) of dimension \(m\), write \(V_i\)
+for their volumes. We show by induction that the volume of
+\((1-w)K_0+wK_1\) is at least \(V_0^{1-w}V_1^w\) for \(0<w<1\).
+For intervals this is weighted arithmetic--geometric mean. In higher
+dimension let \(a_i(z)\) be the volume of the slice at first coordinate
+\(z\). On the interior of the projection it is positive by convexity
+and log-concave by the induction hypothesis applied to slices, hence
+continuous. Let \(z_i(p)\) be the quantile for \(a_i/V_i\), \(0<p<1\).
+At \(z=(1-w)z_0(p)+wz_1(p)\) the slice of the sum contains the
+corresponding weighted sum of slices. Its volume times \(z'(p)\)
+is therefore at least
+\[
+ a_0^{1-w}a_1^w\left((1-w)\frac{V_0}{a_0}
+                  +w\frac{V_1}{a_1}\right)\ge V_0^{1-w}V_1^w,
+ \qquad a_i=a_i(z_i(p)).
+\]
+Integration proves the assertion. The same slice inclusion for
+\(\Op(P)\) now gives log-concavity of \(\rho\), in particular
+continuity in the open square.
+
+We use a radial construction of Ball~\cite{Ball}, giving the argument
+on positive directions so that no value at the origin is required.
+For \(u\in(0,\infty)^2\) put
+\[
+ J(u)=\int_0^\infty t\rho(tu)\,\de t,\qquad G(u)=J(u)^{-1/2}.
+\]
+The integral is finite and positive, and \(J(cu)=c^{-2}J(u)\) for
+\(c>0\). To prove that \(G\) is convex it suffices by homogeneity to
+show that \(J((1-w)u+wv)\ge1\) when \(J(u)=J(v)=1\).
+Indeed, for general directions first divide each by its \(G\)-value
+and use weights proportional to \((1-w)G(u)\) and \(wG(v)\).
+
+On the two normalized rays let \(s=s(p)\), \(t=t(p)\) be the
+\(p\)-quantiles for the densities \(s\rho(su)\) and \(t\rho(tv)\).
+They are strictly increasing and differentiable for \(0<p<1\),
+with \(s'=1/(s\rho(su))\) and \(t'=1/(t\rho(tv))\).
+Put
+\[
+ d=(1-w)u+wv,\quad
+ R=\left(\frac{1-w}{s}+\frac wt\right)^{-1},\qquad
+ \alpha=\frac{(1-w)R}{s},\quad\beta=\frac{wR}{t}.
+\]
+Then \(\alpha+\beta=1\), \(R=\alpha s+\beta t\) and
+\(Rd=\alpha su+\beta tv\). Differentiating and using weighted
+arithmetic--geometric mean and log-concavity gives
+\begin{align*}
+ RR'\rho(Rd)
+ &=R^2\rho(Rd)
+       \left(\frac{\alpha}{s^2\rho(su)}
+                      +\frac{\beta}{t^2\rho(tv)}\right)\\
+ &\ge \frac{R^2}{s^{2\alpha}t^{2\beta}}\ge1 .
+\end{align*}
+Since \(R\) increases, integration gives \(J(d)\ge1\). Both quantile
+changes of variables may first be made on compact subintervals of
+\((0,1)\), followed by monotone passage to the full interval.
+
+Substitute \(Y=sX\) in the density integral. Tonelli's theorem gives
+\[
+ F(r)=\int_0^r J((1,s))\,\de s .
+\]
+The finite positive convex function \(g(s)=G((1,s))\) is continuous
+on \((0,\infty)\). Thus \(F'(r)=g(r)^{-2}\) at every positive \(r\),
+including \(r=1\). Also \(0<F(r)<1\) by positivity in the square.
+
+Let \(c+\sigma s\) support \(g(s)\) from below at \(s=r\), so
+\(g(r)=c+\sigma r\). If \(c>0\), this line is positive between
+\(0\) and \(r\), and integrating its inverse square gives
+\(F(r)\le r/(c g(r))\). If \(\sigma>0\), the line is positive from
+\(r\) to infinity, and \(1-F(r)\le1/(\sigma g(r))\). Therefore
+\[
+ c g(r)\le r/F(r),\qquad \sigma g(r)\le 1/(1-F(r)),
+\]
+where the respective inequalities are automatic for \(c\le0\) or
+\(\sigma\le0\). Adding the first and \(r\) times the second gives
+\(g(r)^2\le r/[F(r)(1-F(r))]\), proving~\eqref{eq:ratio}.
+The logarithmic derivative of the claimed ratio is
+\(F'/[F(1-F)]-1/r\ge0\).
+\end{proof}
+
+
+\begin{corollary}[A union of successor events]\label{cor:union}
+If \(x\inc y\) and \(y\) is minimal, then
+\[
+       \Prob(\exists z\in U(y):z\prec x)\le p(y,x)^2 .
+\]
+\end{corollary}
+\begin{proof}
+Set \(q=F(1)=p(y,x)\). Given the coordinates other than \(Y\),
+the variable \(Y\) is uniform on \([0,B_y]\), so
+\(F(r)=\E\min(rX/B_y,1)\). Since \(x\inc y\), the cap
+\(B_y\) is either \(1\) or a coordinate other than \(X\), and
+\(\Prob(B_y=X)=0\). For \(r>1/2\) only \(X/B_y\le2\) can contribute
+to the difference quotient at \(1\), so it is bounded by two.
+Differentiation under the expectation gives
+\[
+ F'(1)=\E[(X/B_y)\ind_{\{X<B_y\}}]=q-\Prob(B_y<X).
+\]
+Apply~\eqref{eq:ratio} at one and observe that \(B_y<X\) is precisely
+the union in question.
+\end{proof}
+
+\subsection{Geometric growth of the caps}\label{sec:packing}
+
+\begin{proposition}\label{prop:packing}
+If a counterexample on \(n\) vertices has \(m\) minima or \(m\)
+maxima, then
+\begin{equation}\label{eq:packing}
+                       S(m):=\sum_{j=0}^{m-1}(13/9)^j\le n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take two minima \(x\tord y\) and put \(Z=B_x/B_y\),
+\(q=p(y,x)<1/3\). Conditional on the other coordinates the two
+uniform draws start at zero. Integrating first over \(Y\) gives
+\[
+ F(r)=\E\psi(rZ),\qquad
+ \psi(z)=\int_0^1\min(zu,1)\,\de u
+        =\begin{cases}z/2&0\le z\le1,\\1-1/(2z)&z\ge1.\end{cases}
+\]
+As \(r\downarrow0\), the integrand of \(\psi(rZ)/r\) increases
+to \(Zu\). By monotone convergence and Lemma~\ref{lem:ratio},
+\[
+ \frac{\E Z}{2}=\lim_{r\downarrow0}\frac{F(r)}r
+         \le\frac q{1-q}<\frac12,\qquad \E\psi(Z)=q .
+\]
+We combine these two estimates using the pointwise inequality
+\begin{equation}\label{eq:log}
+     \log z\le \frac{25}9\psi(z)+\frac z9-1-\log(3/2)
+                     \qquad (z>0).
+\end{equation}
+For \(z\le1\) the right side is the tangent to \(\log z\) at \(2/3\).
+For \(z\ge1\) the derivative of the right side minus the left side
+is \((2z^2-18z+25)/(18z^2)\). The smaller root is a local maximum
+of the difference and the larger is a local minimum. The latter
+lies between \(a=7283/1000\) and \(b=7284/1000\) by the signs of
+the quadratic. The function \(V(z)=25\psi(z)/9+z/9-1\) is increasing.
+For \(v=V(a)>0\) the rational comparison
+\[
+               \exp(v)>\sum_{j=0}^9\frac{v^j}{j!}>\frac{3b}{2}
+\]
+follows by clearing denominators in the finite sum, as checked in
+\file{geometry}. Hence \(V(z)>\log(3z/2)\) throughout \([a,b]\).
+Together with the check at one this proves~\eqref{eq:log}.
+
+The logarithms are integrable since \(-\log B_x\le1/B_x\) for
+minima and~\eqref{eq:lambda} is finite. Averaging~\eqref{eq:log} gives
+\[
+ \E\log Z<25/27+1/9-1-\log(3/2)=1/27-\log(3/2).
+\]
+Thus the geometric means \(\exp(\E\log B_x)\), in \(T\)-order of
+the minima, increase at each step by a factor greater than
+\((3/2)\exp(-1/27)\ge(3/2)(1-1/27)=13/9\). The last is at most
+one. Jensen's inequality gives
+\(\lambda_x=\E(1/B_x)\ge\exp(-\E\log B_x)\). Summing backwards
+from the last minimum and using \(\sum_{x\in\min P}\lambda_x=n\)
+proves~\eqref{eq:packing}. Apply this to the dual order for maxima.
+\end{proof}
+
+\subsection{The first size bound}\label{sec:size24}
+
+In a counterexample of height at most three let \(a,b\) count the
+minima and maxima and put \(m=\max(a,b)\). The \(k\) elements of
+neither kind form the \emph{middle} antichain. Indeed a comparable
+pair there would extend in both directions to a four-element chain.
+We have \(n-k\le a+b\le2m\), even in the presence of isolated
+vertices. Equation~\eqref{eq:size} gives
+\begin{equation}\label{eq:layer}
+           n<\frac74(a+b)+\frac72\le\frac72m+\frac72 .
+\end{equation}
+For \(m=7\) this implies \(n\le27\), while
+\(S(7)=14491387/531441>27\). For \(m\ge8\),
+\(S(8)=193171000/4782969>40\) and every subsequent increment
+\((13/9)^m\) exceeds \(7/2\). Thus \(m\le6\) and \(n\le24\).
+
+For comparison, this also gives a short separate reduction at height
+at most two. Then \(n\le2m\), whereas \(S(5)>10\) and subsequent
+increments exceed two. If \(m=4\), the bound \(S(4)=5500/729>7\)
+forces \(n=8\), with no isolated vertex. By duality take four minima.
+All their caps are at most the largest coordinate, with distribution
+function \(z^8\) on \([0,1]\) and mean logarithm \(-1/8\). Thus the
+last geometric mean in the preceding proof is at most \(\exp(-1/8)\),
+giving \(n\ge\exp(1/8)S(4)>(9/8)S(4)>8\). The remaining \(n\le6\)
+are covered by the natural-label enumeration of Section~\ref{sec:counts}:
+\file{extensions} checks \(1,2,7,40,357,4824\) orders at sizes one
+through six, finding a balanced pair in every non-chain. The proof
+for height three below includes height two independently.
+
+\section{Simultaneous insertion of minimal elements}\label{sec:deadlines}
+
+The bound \(S(6)<24\) shows why cap growth alone stops short.
+We now compare several minima conditional on the same exterior order.
+Besides excluding six minima, the calculation will force a specified
+minimum to have a large expected cap when there are four or five.
+
+\subsection{Deadlines, ranks and comparisons}
+
+Choose any \(m\) minima and fix the projection of \(L\) onto the
+other \(n-m\) elements. A chosen minimum has as its \emph{deadline}
+the one-based position of its first successor in this word, with
+default \(n-m+1\). Label the chosen minima \(1,\ldots,m\) by
+nondecreasing deadlines \(d_i^*\). Break ties by a fixed vertex
+order before making any insertion choices. Insert them in this order.
+
+\begin{lemma}\label{lem:deadline}
+The choices of insertion positions conditional on the projection are
+independent uniforms on \(\{1,\ldots,T_i\}\), where
+\[
+ T_i=d_i^*+i-1,\qquad 1\le T_1<\cdots<T_m\le n .
+\]
+Define
+\[
+ s_i=(T_i+1)\prod_{j>i}(1+1/T_j),\qquad
+ C(i,j)=2\Prob(j\prec i\mid\text{projection})\quad(i\ne j).
+\]
+Then \(s_i\) is twice the conditional expected final rank of \(i\) and
+\begin{equation}\label{eq:scores}
+ \frac{s_i}{s_{i+1}}=\frac{T_i+1}{T_{i+1}}\le1,\qquad
+ C(i,j)=\frac{s_i}{s_j},\quad C(j,i)=2-\frac{s_i}{s_j}
+ \quad(i<j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All successors are in the exterior word, and all previous insertions
+lie before the current deadline. This gives precisely the stated
+positions. Removing the minima in reverse insertion order recovers
+each choice, so the lifts are in bijection with the Cartesian product
+of those position sets. The projection thus has weight proportional
+to \(\prod_i T_i\), and conditional on it the product law follows.
+
+The mean rank at insertion is \((T_i+1)/2\). If the current rank
+is \(R\) just before insertion \(j>i\), the vertex shifts one step
+with probability \(R/T_j\). Its conditional mean rank therefore gains
+the factor \(1+1/T_j\). Iteration proves the rank formula. The same
+shift at step \(j\) is the event \(j\prec i\), hence
+\[
+ C(i,j)=\frac{T_i+1}{T_j}\prod_{i<k<j}(1+1/T_k)=s_i/s_j .
+\]
+Division of successive scores and complementation give the other
+formulas.
+\end{proof}
+
+Tied deadlines give equal scores. In general, for \(i<j\) the ratio
+in~\eqref{eq:scores} equals \(\exp(-|\log s_i-\log s_j|)\).
+Fathi~\cite{Fathi} describes the representation of conditional
+comparisons of marked minima by distances on a line. Here we use
+weighted paths with a term depending on the last rank. Crucially,
+the deadline labels change with the projection. We allow
+\emph{every} permutation of those labels, so that a fixed list of
+actual vertices can be used before taking expectations.
+
+
+\subsection{Three inequalities for paths}\label{sec:paths}
+
+Let \(1\le T_1<\cdots<T_m\le M\) be integers, and define \(s_i,C(i,j)\)
+by the formulas of Lemma~\ref{lem:deadline}. For any permutation
+\(\pi\) of the \(m\) labels put
+\[
+ W(\pi)=\sum_{i=1}^{m-1}w_i\bigl(C(\pi_i,\pi_{i+1})-2/3\bigr).
+\]
+\begin{lemma}\label{lem:paths}
+For each row of the following table and every permutation \(\pi\),
+\begin{equation}\label{eq:pathdeadline}
+                   W(\pi)+\eta s_{\pi_m}\ge R .
+\end{equation}
+\begin{center}\normalfont
+\begin{tabular}{@{}rrlrrr@{}}
+\toprule
+\(m\)&\(M\)&\((w_1,\ldots,w_{m-1})\)&\(\eta\)&\(R\)&Lists tested\\
+\midrule
+4&17&\((81,108,126)\)&8&92&\(2\,380\)\\
+5&20&\((243,324,378,414)\)&16&288&\(3\,876\)\\
+6&24&\((81,108,126,138,146)\)&0&0&\(7\,315\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+We first reduce the lists to be checked, always keeping \(\pi\)
+fixed. Testing the entire range up to \(M\) also handles \(n<M\).
+
+\emph{Initial consecutive block.}
+For \(m=5,6\) it suffices to take \(T_1=1\).
+Suppose \(T_1,\ldots,T_j\) form a maximal initial block of consecutive
+integers. Its scores are all
+\((T_j+1)\prod_{v>j}(1+1/T_v)\). Translate the block, keeping
+all later entries fixed. Ratios within the block are one and ratios
+outside are fixed. On a crossing edge the varying score occurs
+in the numerator of the ratio in~\eqref{eq:scores}, in either
+orientation of the edge. Thus the entire left side of
+\eqref{eq:pathdeadline}, including the last score term, is affine in
+\(T_j\). A minimum is attained at the lower endpoint \(T_j=j\)
+or at \(T_j=T_{j+1}-1\), joining the next block. If \(j=m\),
+all edge costs equal one and \(\eta\ge0\), so a lower endpoint
+minimizes. Repeating after joins proves the reduction.
+
+\emph{Final consecutive block.}
+For \(m=6\) we may also impose \(T_m=24\). Let \(i,\ldots,m\) be
+the final consecutive block. Its common score is \(s_i=T_m+1\).
+For \(j<i\) the factors from this block telescope, giving
+\begin{equation}\label{eq:block}
+ \begin{aligned}
+ K_j&=(T_j+1)\prod_{j<v<i}(1+1/T_v),\\
+ s_j&=K_j\prod_{v=i}^m(1+1/T_v)
+        =K_j\frac{T_m+1}{T_i},\qquad
+ \frac{s_j}{s_i}=\frac{K_j}{T_i}.
+ \end{aligned}
+\end{equation}
+Here \(K_j\) is independent of the moving block. Ratios between
+earlier scores are unchanged. Since \(\eta=0\), the objective is
+affine in \(1/T_i\), so a minimum is at \(T_m=24\) or at a join
+with the preceding block. These moves preserve \(T_1=1\) until
+possibly the entire list is consecutive. In that case every
+\(C=1\), which proves the desired nonnegativity directly.
+
+\emph{Integer check.}
+It remains to take every four-subset of \(\{1,\ldots,17\}\),
+every four-subset of \(\{2,\ldots,20\}\) preceded by \(1\), and
+every four-subset of \(\{2,\ldots,23\}\) between \(1\) and \(24\),
+respectively. The counts are \(\binom{17}4,\binom{19}4,\binom{22}4\).
+Put \(Q=\prod_j T_j\). The quantities \(Qs_i\) and \(QC(i,j)\)
+are integers, since in the expanded products the denominators
+involve distinct factors of \(Q\). In particular the backward
+multiplication for \(Qs_i\) divides out the factor \(T_j\) before
+multiplying in \(T_j+1\) for each later index \(j\).
+
+For a nonempty subset \(A\) and \(v\in A\), let \(F(A,v)\) be the
+least scaled sum of weighted edge costs along an ordering of \(A\)
+ending at \(v\), starting with weight \(w_1\). Initialize
+\(F(\{v\},v)=0\). Splitting at the penultimate label gives
+\[
+ F(A,v)=\min_{u\in A\diff\{v\}}
+  \bigl\{F(A\diff\{v\},u)+w_{|A|-1}QC(u,v)\bigr\}\qquad(|A|>1).
+\]
+This covers every permutation by induction on \(|A|\). For
+\(A=\{1,\ldots,m\}\) the final test is
+\[
+ 3\min_{v\in A}\{F(A,v)+\eta Qs_v\}
+        \ge Q\left(2\sum_{i=1}^{m-1}w_i+3R\right).
+\]
+The recurrence in \file{deadlines} checks this on all the indicated
+lists. Its initial upper sentinel \((2\sum_iw_i+1)Q\) exceeds any
+partial path cost since \(C\le2\), and the penalty enters only at
+the last step. This proves~\eqref{eq:pathdeadline}.
+\end{proof}
+
+The last score term matters. For the list \((1,3,6,11,20)\) in
+increasing order and weights \((81,108,126,138)\), proportional
+to the second row, \(W=-716/55\). Thus a nonnegativity test for
+\(W\) alone would fail.
+
+\begin{corollary}\label{cor:dead}
+A counterexample on at most \(24\) vertices has fewer than six minima.
+For a list of five minima at \(n\le20\), or four at \(n\le17\), let
+\(x\) be the last of them in \(T\). Then
+\begin{equation}\label{eq:bigcap}
+ n+1-|U(x)|\ \ge\ (n+1)\E B_x\
+ \begin{cases}
+ >18 &\text{for five minima},\\
+ >23/2 &\text{for four minima}.
+ \end{cases}
+\end{equation}
+The dual conclusions use the first of the chosen maxima in \(T\)
+and its cap \(1-A_z\) in the reversed order.
+\end{corollary}
+\begin{proof}
+In each projection let \(\pi\) express the fixed \(T\)-order of the
+chosen vertices in deadline labels. The expectation of each \(C\)
+on a list edge is twice the unconditional reverse probability, less
+than \(2/3\). All weights are positive, so \(\E W<0\). The row for
+six is impossible. The other rows give
+\(\E s_{\pi_m}>288/16=18\) or \(\E s_{\pi_m}>92/8=23/2\).
+The terminal label always represents the same minimum \(x\), and
+\[
+       \E s_{\pi_m}=2\E\rank_L(x)
+            =2(n+1)\E t_x=(n+1)\E B_x .
+\]
+The earliest of \(|U(x)|\) successors has rank at most
+\(n+1-|U(x)|\), using virtual rank \(n+1\) for an empty successor
+set. Conditional mean coordinates give the upper bound.
+\end{proof}
+
+\subsection{Coupling the two ends}
+
+\begin{lemma}\label{lem:couple}
+For a distinct minimum \(x\) and maximum \(z\) in a counterexample,
+let \(B=B_x,\ C=1-A_z\). Then
+\[
+                  \E(B+C)<46/27 .
+\]
+If \(x<z\), then \(\E(B+C)\le4/3\).
+\end{lemma}
+\begin{proof}
+For \(x<z\), we have \(B\le t_z\), \(C\le1-t_x\). Conditional uniformity
+at the two ends separately gives
+\(\E B\le1-\E C/2\) and \(\E C\le1-\E B/2\). Adding proves the
+stronger estimate.
+
+For \(x\inc z\), condition off the pair. The draws are independent
+uniforms on \([0,B]\) and \([1-C,1]\). The first is stochastically
+smaller than the second since their quantiles satisfy
+\(Br\le r\le1-C+Cr\) for \(0\le r\le1\). Thus the probability
+of \(z\prec x\) is at most \(1/2\), and unconditionally it must be
+less than \(1/3\). With \(v=B+C\), the triangle of reversed pairs
+has area \((v-1)_+^2/2\), where \(s_+=\max(s,0)\). Therefore
+\[
+ \Prob(z\prec x\mid (t_w)_{w\ne x,z})
+   =\frac{(v-1)_+^2}{2BC}
+   \ge\frac{2(v-1)_+^2}{v^2}\ge\frac{9v-10}{16}.
+\]
+The first inequality uses \(4BC\le v^2\). For \(v\le1\) the final
+expression is negative, and for \(1\le v\le2\) we use
+\[
+           32(v-1)^2-(9v-10)v^2=(2-v)(3v-4)^2\ge0.
+\]
+Averaging gives \(9\E v-10<16/3\), as required.
+\end{proof}
+
+
+\section{Completion of the height-three proof}\label{sec:finish}
+
+Continue to write \(a,b,k\) for the numbers of minimal, maximal and
+middle elements. A middle element has only minima below it and only
+maxima above it, since a longer chain through it would have four
+elements.
+
+\subsection{From twenty-four to seventeen vertices}
+
+\begin{proposition}\label{prop:seventeen}
+Any counterexample of height at most three has \(a,b\le4\) and
+\(n\le17\).
+\end{proposition}
+\begin{proof}
+By Section~\ref{sec:size24} and Corollary~\ref{cor:dead} in both
+directions, \(a,b\le5\). Now~\eqref{eq:layer} gives \(n<21\).
+If there are five elements on either end, use duality to take
+\(a=5\). The last minimum \(x\) in \(T\) satisfies
+\((n+1)\E B_x>18\).
+
+If there are \(i\ge1\) isolated elements, adjoin them all to the
+middle antichain. Its complement has size \(a+b-2i\le8\), so
+\eqref{eq:size} gives \(n<35/2\). This contradicts
+\(n+1\ge(n+1)\E B_x>18\). Thus there are no isolates. If \(b=5\),
+the first maximum \(z\) in \(T\) is distinct from \(x\) and satisfies
+the dual bound. Then
+\(\E(B_x+1-A_z)>36/(n+1)\ge36/21>46/27\),
+contrary to Lemma~\ref{lem:couple}.
+
+It follows that \(b\le4\). By~\eqref{eq:layer}, \(n<77/4\), so
+\(n\le19\). Nonisolation and~\eqref{eq:bigcap} imply
+\(18<(n+1)\E B_x\le n\), leaving \(n=19\). Then
+\(18<20-|U(x)|\) forces \(|U(x)|\le1\). A middle successor would
+give a further successor above it, so \(x\) is incomparable with
+the entire middle antichain \(S\). Apply Lemma~\ref{lem:budget}
+to \(S\cup\{x\}\). Since \(\lambda_x\ge1\), we have
+\(\sum_{v\in S}\lambda_v\le n-1\). With \(k\ge10\), the path on
+\(S\) alone now gives, by~\eqref{eq:path},
+\[
+ 3\le\frac{k-1}3
+    <\frac{n-1-k}4+\frac56\le\frac{9-1}4+\frac56=\frac{17}6 .
+\]
+This contradiction rules out five on either end. Substituting
+\(a+b\le8\) in~\eqref{eq:layer} gives \(n<35/2\).
+\end{proof}
+
+We now assume that \(P\) is a \emph{smallest} counterexample of height
+at most three. It has no isolated vertex. Indeed, deleting one gives
+every extension of the remainder exactly \(n\) lifts, preserving all
+comparison probabilities there. If the remainder is a non-chain,
+minimality suffices. If it is a chain, the deleted vertex precedes
+its \(j\)-th element with probability \(j/n\). For \(n\ge2\) take
+\(j=\lfloor n/2\rfloor\), including \(n=2,3\). Hence \(k=n-a-b\)
+and the two extreme layers are disjoint.
+
+\subsection{Enlarging the middle antichain}
+
+\begin{lemma}\label{lem:four}
+Suppose \(n\le14\). If \(a=4\), the last minimum \(x\) in \(T\)
+is incomparable with every middle element. If \(b=4\), the first
+maximum \(z\) in \(T\) has the same property. When both exist,
+\(x\inc z\).
+\end{lemma}
+\begin{proof}
+Let \(a=4\) and fix a middle element \(y\). Given all nonminimum
+coordinates, the minima are independent uniforms up to their caps.
+The caps of all predecessors of \(y\) are at most \(t_y\).
+With at most three predecessors, enlarge their intervals to
+\([0,t_y]\) and pad the list with independent draws to have three.
+The expected maximum is \(3t_y/4\), by integrating the distribution
+function \((v/t_y)^3\) on that interval. This bounds the conditional
+mean of \(A_y\) from above.
+
+If all four minima are predecessors, keep a minimum of least cap
+\(s\) and enlarge the other three intervals to \([0,t_y]\). The
+additional expected maximum from the draw on \([0,s]\) is
+\[
+       \int_0^s (v/t_y)^3(1-v/s)\,\de v
+             =\frac{s^4}{20t_y^3}\le\frac{s}{20}.
+\]
+Indeed the integrand is the conditional probability that all three
+enlarged draws are at most \(v\) and the fourth exceeds \(v\).
+Since every nonminimum lies above some minimum, the least of the
+four caps is the first nonminimum coordinate. It has rank at most
+five and \(\E s\le5/(n+1)\). Also \(B_y\) is at most the largest
+coordinate, of mean \(n/(n+1)\). Removing the conditioning, in both
+cases we have
+\[
+ 2\E t_y=\E(A_y+B_y)
+     \le \frac34\E t_y+\frac1{4(n+1)}+\frac n{n+1}.
+\]
+Consequently
+\[
+       (n+1)\E t_y\le(4n+1)/5\le57/5<23/2<(n+1)\E B_x,
+\]
+where the last step is~\eqref{eq:bigcap}. The relation \(x<y\)
+would imply \(B_x\le t_y\), a contradiction. Duality gives the
+assertion for \(z\). If both witnesses exist they are distinct and
+\(\E(B_x+1-A_z)>23/(n+1)\ge23/15>4/3\), so the comparable case
+of Lemma~\ref{lem:couple} excludes \(x<z\).
+\end{proof}
+
+We spell out the remaining sizes. Write \(S\) for the middle layer.
+For a subset of \(S\) we can take \((\ell,u)=(1,1)\) in
+Lemma~\ref{lem:slots}. If we adjoin \(x\), we can take \((0,1)\)
+because \(x\) is nonisolated, and for \(z\) we can take \((1,0)\).
+Adjoining both gives \((0,0)\).
+
+\begin{itemize}
+\item For \(n=16,17\) there are at least eight middle vertices and
+\(n-2\le15\). For \(n=15\) there are at least seven and \(n-2=13\).
+Choose eight or seven respectively.
+\item For \(n=14\), if \(a+b\le7\) choose seven middle vertices,
+with \(n-2=12\le13\). Otherwise \(a=b=4\) and adjoining both
+witnesses to the six middle vertices gives eight with \(n\le15\).
+\item For \(n=13\), if \(a+b\le7\) choose six middle vertices with
+\(n-2=11\). Otherwise adjoin both witnesses to the five middle
+vertices to obtain seven with \(n=13\).
+\item For \(n=12\), if \(a=b=4\) the expected cap sum exceeds
+\(23/13>46/27\), contradicting Lemma~\ref{lem:couple}. If
+\(a+b=7\), one end has four elements and supplies a witness to
+adjoin to the five middle vertices, giving six with \(n-1=11\).
+If \(a+b\le6\) take six middle vertices with \(n-2=10\le11\).
+\end{itemize}
+
+Each indicated antichain contradicts Lemma~\ref{lem:slots} in
+\(T\)-order. Thus \(n\le11\). Four minima would require
+\(23/2<(n+1)\E B_x\le n\), and the dual argument excludes four
+maxima. Five middle vertices would have \(n-2\le9\), also impossible.
+We have reached
+\begin{equation}\label{eq:ten}
+                   a,b\le3,\qquad k\le4,\qquad n\le10 .
+\end{equation}
+
+\subsection{Terminal incidence patterns}\label{sec:terminal}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:height}]
+Use duality to assume \(1\le b\le a\le3\). Label the minima in
+\(T\)-order and the maxima in \emph{reverse} \(T\)-order, their order
+in the dual. These are orders within layers. For counting extensions
+we store the three layers consecutively, independently of their
+interleaving in \(T\).
+
+Generate every \(a\)-by-\(b\) zero-one matrix of strict comparisons
+between the two ends with no empty row or column. Indeed every
+nonisolated minimum reaches some maximum and conversely. A middle
+vertex has a type \((D,U)\) of nonempty subsets of the bottom and top
+layers. It is admissible precisely when \(D\times U\) consists of
+ones. This accounts for every relation forced by transitivity through
+that vertex. All additional bottom-to-top comparisons are already
+allowed in the matrix. Equal types would admit the automorphism
+interchanging just those two middle vertices, giving probability
+\(1/2\). Thus for each matrix and each \(0\le k\le4\) take every
+unordered set of \(k\) distinct admissible types. This leaves no
+further relations to specify.
+
+If \(i\) is an earlier minimum than \(j\), then \(U(i)\diff U(j)\)
+cannot be a chain, since Lemma~\ref{lem:exchange} with \(x=j,y=i\)
+would force \(j\tord i\). Hence its cardinality is at least two.
+For earlier and later maxima in the reversed labeling we likewise
+need \(|D(i)\diff D(j)|\ge2\). For each pair subtract the size of
+the corresponding row or column difference in the outer matrix from
+two. A deficit greater than \(k\) is impossible. For a remaining
+positive deficit at the bottom, count the chosen types whose \(D\)
+contains \(i\) and omits \(j\), and at the top count those whose \(U\)
+does so. Retain the pattern if each count meets its deficit.
+This tests only cardinality, so can retain extra patterns but cannot
+discard a counterexample.
+
+The following are the complete counts reaching~\eqref{eq:count}
+in \file{height}. The \(k=0\) column includes the height-two case.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+\((a,b)\)&\(k=0\)&\(k=1\)&\(k=2\)&\(k=3\)&\(k=4\)\\
+\midrule
+\((1,1)\)&1&1&0&0&0\\
+\((2,1)\)&0&0&0&0&0\\
+\((2,2)\)&0&2&10&14&26\\
+\((3,1)\)&0&0&0&0&1\\
+\((3,2)\)&0&0&10&88&453\\
+\((3,3)\)&0&1&154&\(2\,530\)&\(24\,223\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the \(27\,514\) patterns just two are chains. In every one of
+the \(27\,512\) non-chains the maximal-deletion recurrence produces
+an inversion count \(q\) satisfying \(e(P)\le3q\le2e(P)\). This
+alone excludes the putative smallest counterexample.
+
+For a separate check, form a directed graph of the poset
+comparisons and all implications of Lemma~\ref{lem:exchange} and
+its dual. A cycle is impossible in \(T\). Taking transitive closure
+detects a cycle in \(27\,085\) of the non-chains. On the remaining
+\(427\) acyclic non-chains the forward and backward ideal counts of
+Section~\ref{sec:counts} also give the same extension totals and a
+balanced pair. This second count is restricted to those \(427\)
+patterns.
+\end{proof}
+
+The empty and one-element orders are chains. No hypothesis on
+connectedness or width was used. At height four a comparable pair can
+remain after removing both extreme layers, so the middle-layer
+estimate~\eqref{eq:layer} need no longer follow.
+
+
+\section{Further structural results}\label{sec:struct}
+
+In an ordinal sum every element of an earlier summand is below every
+element of a later one. In a parallel union elements of distinct
+summands are incomparable. A \emph{weak order} is an ordinal sum
+of antichains. A \emph{series-parallel order} is built from singletons
+by ordinal sums and parallel unions.
+
+\begin{theorem}[Two structural classes]\label{thm:struct}
+A finite non-chain \(P\) contains a balanced pair if either of the
+following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Its vertices can be partitioned into a chain and a weak order,
+with arbitrary cross-comparisons consistent with the poset axioms.
+\item Deleting at most one vertex leaves a series-parallel order.
+\end{enumerate}
+\end{theorem}
+
+The two assertions have no bound on width or height. In (i), one
+antichain block gives the split-poset case. For this case and ordinal
+sums of split posets see~\cite{Split}. For multiple blocks the
+chain need not decompose along the blocks. In (ii), the unextended
+series-parallel case is classical, see~\cite{Zag12,CP}. We prove
+both statements by exchange. Only the subsequent local degree result
+in this section requires finite enumeration.
+
+\subsection{A chain together with a weak order}
+
+Write \(d(v)=|\{w:w\inc v\}|\) for the incomparability degree.
+First we record a lower bound for insertion across a chain of extra
+predecessors.
+
+\begin{lemma}[Insertion]\label{lem:insertion}
+Suppose \(x\inc y\), \(D(x)\subseteq D(y)\), \(U(x)\subseteq U(y)\),
+and \(D(y)\diff D(x)\) consists of \(r-1\) elements forming a chain
+above every member of \(D(x)\). Then \(p(x,y)\ge r/(d(x)+1)\).
+If \(d(x)+1\le3r\), the poset has a balanced pair.
+\end{lemma}
+\begin{proof}
+Condition on the projection deleting \(x\). The legal slots for \(x\)
+are equiprobable. Between the first and last legal slots every
+element is incomparable with \(x\), so there are at most \(d(x)+1\)
+slots. The slots immediately before the \(r-1\) extra predecessors
+and immediately before \(y\) are distinct. All follow every predecessor
+of \(x\), and no successor of \(x\) can precede \(y\) by the up-set
+inclusion. These \(r\) slots are legal and give \(x\prec y\).
+The conditional lower bound survives averaging with the actual
+projection weights. In a counterexample the dual exchange principle
+forces \(y\tord x\), impossible when \(r/(d(x)+1)\ge1/3\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}\textup{(i)}]
+Take a smallest counterexample in the class. A vertex comparable with
+every other would split it as an ordinal sum of the order below it,
+the singleton, and the order above it. At least one smaller summand
+would be a non-chain. Each inherits the partition property, and
+concatenation of extension words gives a uniform restriction to each
+summand, a contradiction.
+
+Write the chain as \(C=\{c_1<\cdots<c_m\}\), and the weak order as
+\(A=A_1\oplus\cdots\oplus A_q\) with nonempty antichain blocks.
+Since \(P\) is a non-chain, \(A\ne\varnothing\). Each \(v\in A\)
+has a window \(0\le l(v)\le r(v)\le m\) on \(C\) defined by
+\[
+ D(v)\cap C=\{c_1,\ldots,c_{l(v)}\},\qquad
+ U(v)\cap C=\{c_{r(v)+1},\ldots,c_m\}.
+\]
+Within a block, all predecessors in \(A\) coincide, as do all
+successors in \(A\). The exclusive differences of down-sets and of
+up-sets are therefore chains in \(C\). For distinct \(u,v\) in
+a block, \(l(u)\le l(v)\) forces \(u\tord v\) by exchange, and
+\(r(u)\le r(v)\) forces \(u\tord v\) by dual exchange.
+Equality in either index forces both directions. Thus both indices
+increase strictly in the same order in every block.
+
+Write the first block in this order as \(a_1,\ldots,a_k\), and put
+\(p=l(a_k)\), \(q_0=r(a_1)\). We have \(p\le q_0\), since otherwise
+\(a_1<c_p<a_k\). Every vertex of a later block has \(l\ge p\)
+and \(r\ge r(a_k)\), by transitivity through \(a_k\).
+
+If \(p<q_0\), take \(z=c_{p+1}\). Then \(z\inc a_k\), and both
+have precisely \(c_1,\ldots,c_p\) as predecessors. Indeed all
+vertices of \(A\) have right index at least \(q_0\ge p+1\).
+No first-block vertex is above \(z\). All later blocks lie above
+\(a_k\), so \(U(z)\diff U(a_k)\) is a chain in \(C\). Conversely
+the chain successors of \(a_k\) all lie above \(z\), and the later
+vertices above \(a_k\) but not \(z\) have \(l=p\). There is at
+most one such vertex per block, so \(U(a_k)\diff U(z)\) is also a
+chain. Exchange in both directions is impossible.
+
+It remains that \(p=q_0\). If \(k=1\) the element \(a_1\) is
+universally comparable, already excluded. Otherwise put \(x=a_1\),
+\(y=c_p\), \(r=p-l(a_1)\ge k-1\ge1\). In particular \(c_p\)
+exists and \(x\inc y\). All right indices are at least \(p\), so
+\(D(y)=\{c_1,\ldots,c_{p-1}\}\). Its \(r-1\) extra predecessors
+form a chain above \(D(x)\). The chain successors of \(x\) lie above
+\(y\), as do all later blocks since \(y<a_k\). Thus
+\(U(x)\subseteq U(y)\). Counting the \(r\) incomparable chain
+vertices and the other \(k-1\) elements of \(A_1\) gives
+\[
+                   d(x)+1=r+k\le2r+1\le3r .
+\]
+Lemma~\ref{lem:insertion} gives the contradiction. Equivalently,
+\(U(y)\diff U(x)=\{a_k\}\) by strictness of the left indices, so
+one can also apply both exchange tests here.
+\end{proof}
+
+\subsection{One exceptional vertex and a module}
+
+A \emph{module} is a set \(M\) such that each outside vertex is below
+all of \(M\), above all of \(M\), or incomparable with all of \(M\).
+The restriction of a uniform extension to \(M\) is uniform. Indeed,
+fixing the positions occupied by \(M\) and all outside entries
+permits each internal extension exactly once.
+
+\begin{proposition}\label{prop:module}
+Suppose that after omitting at most one vertex \(z\) the remaining
+order has a module \(M\) consisting of two nonempty mutually
+incomparable chains \(A,B\). Then \(P\) contains a balanced pair.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. If \(z\) is absent or incomparable with \(M\),
+the two chain minima have identical down-sets and their exclusive
+up-sets are chains. Exchange forces both orientations.
+
+Suppose \(z\) is above some member of \(M\) but below none. The
+minima still have equal down-sets. If \(z\) is above neither chain
+maximum, the maxima have identical up-sets and their exclusive
+down-sets are chains, so dual exchange applies both ways. Otherwise
+\(z\) is above a whole chain, say \(A\). In the differences of the
+up-sets of the minima, \(z\) either cancels because it is above
+both, or extends the chain on the \(A\) side. Both differences are
+chains, again impossible. The case of \(z\) below some member and
+above none follows by reversal.
+
+Finally suppose \(u<z<v\) for \(u,v\in M\). Then \(u,v\) lie on
+one chain, say \(A\). Comparing \(z\) with a member of \(B\) would
+compare it with \(u\) or \(v\), which is impossible. Similarly an
+outside vertex incomparable with \(M\) must be incomparable with
+\(z\), and any vertex below or above \(M\) is respectively below
+or above \(z\). The vertices of \(A\) incomparable with \(z\)
+form an interval. If it is nonempty, together with \(z\) it forms
+a module, since the rest of \(A\) is below or above both the
+interval and \(z\), and \(B\) is incomparable with both. This is a
+chain parallel to a singleton, already excluded by the two-minima
+argument. If the interval is empty then \(A\cup\{z\}\) is a chain
+and \(M\cup\{z\}\) itself is a module of two parallel chains.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}\textup{(ii)}]
+If the series-parallel remainder is a non-chain, take a parallel
+node with no parallel descendant in a binary construction tree.
+Its two children are chains, and its vertices form a module in the
+remainder since each subsequent composition treats them uniformly.
+Apply Proposition~\ref{prop:module}. If the remainder is a chain,
+the exceptional vertex exists and the chain interval incomparable
+with it is nonempty by non-chainhood of \(P\). The interval together
+with that vertex forms a module of two parallel chains in \(P\),
+so the proposition again applies.
+\end{proof}
+
+
+\subsection{A one-sided local degree obstruction}\label{sec:prefix}
+
+\begin{theorem}[Local degree five]\label{thm:local}
+Let \(P\) be a nonempty finite poset with no least element. Suppose
+\begin{equation}\label{eq:local}
+              |D(v)|\le15\quad\Longrightarrow\quad d(v)\le5
+                        \qquad(v\in P).
+\end{equation}
+Then \(P\) has a balanced pair. The dual assertion holds with no
+greatest element and \(|U(v)|\le15\) in the hypothesis.
+\end{theorem}
+
+A global bound \(d(v)\le j\) for every vertex is usually called
+\(j\)-thinness. Brightwell and Wright~\cite{BW} proved balance for
+5-thin non-chains, and Peczarski~\cite{Pec08} proved the gold
+partition conjecture for 6-thin posets. See also Fathi~\cite{Fathi}
+for further bounded-degree results. The distinction in
+Theorem~\ref{thm:local} is the one-sided hypothesis. For example,
+place a two-element antichain below a chain of sixteen elements and
+that chain below an arbitrary order, taking ordinal sums. The upper
+summand can have arbitrarily large incomparability degrees.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Assume a counterexample and number the first \(k\le12\) elements
+of \(T\) from \(0\) to \(k-1\). This prefix \(Q\) is an ideal, so
+its down-sets are final. Our search has two different uses for
+ideals of \(Q\). They describe both which element can come next in
+\(T\) and where a random extension can first leave \(Q\).
+
+\smallskip\noindent
+\emph{Future vertices and possible cuts.}
+For \(x\in Q\), \(|D(x)|\le11\), hence \(d(x)\le5\). Say that two
+vertices \emph{miss} one another if they are incomparable. If a future
+vertex \(w\) misses \(x\), any predecessor of \(w\) is below \(x\)
+or misses \(x\), since it cannot be at or above \(x\).
+Excluding \(w\) itself gives
+\[
+                   |D(w)|\le11+5-1=15 .
+\]
+Thus \(d(w)\le5\) as well. Every other future vertex, if it misses
+no member of \(Q\), is above \(Q\). This is the only use of the
+local degree bound.
+
+Write \(d_Q(x)\) for the degree in \(Q\), and \(A_x^Q=\{x\}\cup U_Q(x)\).
+A future vertex missing \(x\) misses all of \(A_x^Q\). It cannot be
+below a prefix vertex, and lying above one of these would put it
+above \(x\). The number of future vertices missing \(x\) is therefore
+at most
+\[
+ c(x)=
+ \begin{cases}
+ 0,& |A_x^Q|>5,\\
+ \min_{v\in A_x^Q}(5-d_Q(v)),& |A_x^Q|\le5.
+ \end{cases}
+\]
+List the filters \(F\subseteq Q\) of size at most five in which every
+vertex has \(d_Q(v)<5\), including \(F=\varnothing\). The vertices
+missed by the next member of \(T\) form such a filter, and its
+complement is precisely the down-set of that new vertex. Conversely
+adjoining a new maximal vertex above the complementary ideal preserves
+transitivity and the prefix degree bound. This generates a superset
+of all possible children. To enumerate filters, process labels in
+reverse order, allowing a vertex to be added only when every strict
+successor has already been chosen and the degree and size constraints
+hold. This includes every indicated filter exactly once.
+
+\smallskip\noindent
+\emph{Necessary exchange tests.}
+We reject a prefix whenever one of the following requirements fails.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If \(0\) compares with the entire prefix, then \(c(0)>0\)
+and \(k\le3\). Indeed the absence of a least element requires a first
+later vertex \(y\) missing \(0\). All \(r\) earlier vertices are at
+or above \(0\), so \(y\) misses all of them and is minimal. For its
+immediate predecessor \(x\) in \(T\), \(D(y)\subseteq D(x)\).
+By exchange \(U(x)\diff U(y)\) contains two incomparable elements.
+Both occur after \(y\) in \(T\) since \(x\) immediately precedes
+\(y\), and both miss \(y\). Thus \(k+2\le r+2\le d(y)\le5\).
+
+\item For \(x\tord y\) in \(Q\) with \(x\inc y\), put
+\(E=U_Q(x)\diff U_Q(y)\). If \(E=\varnothing\) and \(c(y)=0\),
+then the final inclusion \(U(x)\subseteq U(y)\) holds. Otherwise a
+future member of the difference would miss \(y\). Hence
+\(D(y)\diff D(x)\) cannot be a chain by dual exchange.
+
+\item For such a pair with \(D(y)\subseteq D(x)\), the final
+\(U(x)\diff U(y)\) cannot be a chain by exchange. If \(E\) is a
+chain and \(c(y)<2\), every new member of the difference must miss
+\(y\), so \(c(y)=1\) and \(E\ne\varnothing\) are necessary.
+The single new member must miss the top \(z\) of \(E\) or it extends
+the chain. It therefore misses \(A_y^Q\cup A_z^Q\), requiring
+\(c(z)>0\) and \(|A_y^Q\cup A_z^Q|\le5\).
+\end{enumerate}
+
+\smallskip\noindent
+\emph{One distribution for all comparisons.}
+Stop the uniform full extension just before its first vertex outside
+\(Q\), or at the end if there is none, and let \(I\) be the set seen.
+Every unplaced vertex of \(Q\) misses the first outsider. It cannot
+lie below that outsider since it is unplaced, or above it since \(Q\)
+is an ideal. Thus \(Q\diff I\) is one of the listed filters. The
+outsider in this experiment need not be the next vertex in \(T\).
+Given \(I\), the initial word is uniform on \(\ext(P|_I)\), since
+any internal extension may replace it with the rest fixed.
+
+For each listed complementary ideal \(I\) make an integer row.
+For every incomparable \(x\tord y\) in \(Q\) use the entry
+\[
+ a_{I,xy}=
+ \begin{cases}
+ e_I & y\notin I,\\
+ -2e_I & y\in I,\ x\notin I,\\
+ e_I-3q_{xy}(I)& x,y\in I ,
+ \end{cases}
+\]
+with counts from~\eqref{eq:count}. Dividing by \(e_I\) gives an
+upper bound on the conditional expectation of
+\(3\ind_{\{x\prec y\}}-2\). In the first case we allow success even
+when both vertices are absent. For each \(x\) with \(0<c(x)<3\)
+add an entry
+\[
+                   a_{I,x}=e_I\bigl(c(x)-3\ind_{\{x\notin I\}}\bigr).
+\]
+If \(x\notin I\), at least one of at most \(c(x)\) future vertices
+missing \(x\) precedes it. Each such event has probability less than
+\(1/3\) by \(T\)-order. The union bound gives
+\(\Prob(x\notin I)<c(x)/3\), also when there are no such vertices.
+
+Thus one common nonnegative weighting of the rows, with weight
+\(\Prob(I)/e_I\) on row \(I\), must make \emph{every} column sum
+strictly positive. A column nonpositive throughout rules this out,
+as does a nonzero nonnegative combination of two columns that is
+nonpositive throughout. To find such a combination for columns
+\(a,b\) with disjoint positive supports, seek \(\theta a+b\le0\)
+entrywise for \(\theta\ge0\). A row with \(a_i>0\) gives the upper
+bound \(-b_i/a_i\). A row with \(b_i>0\) requires \(a_i<0\) and
+gives the lower bound \(b_i/(-a_i)\). Other rows impose no constraint.
+Compare fractions by cross multiplication and recheck the chosen
+combination against every row. Equality is a valid rejection because
+strict positivity was required. Skipping everywhere nonnegative
+columns in the two-column test can only retain additional prefixes.
+
+\smallskip\noindent
+\emph{Termination and exhaustion.}
+Start with the empty prefix and its single empty ideal. At each depth
+adjoin a vertex for every listed down-set of every surviving prefix,
+then apply the necessary exchange tests. Before pruning by mixtures,
+test whether the poset can end here. If \(0\) still compares with
+all vertices, it would be least. Otherwise the only possible row
+for termination is \(I=Q\), and all its entries must be strictly
+positive. The computation tests that row at every prefix reaching
+this stage and finds no terminal candidate.
+
+The counts in \file{prefix} are as follows. The middle row counts
+prefixes reaching the termination test, and the last row counts those
+retained after the column tests.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+Depth&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+Tested&1&2&7&33&237&1635&7287&13522&13205&1644&3673&176\\
+Retained&1&2&7&33&229&1406&2965&5103&1451&764&373&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every actual counterexample would survive each necessary test up to
+its full size or depth twelve, whichever comes first. Shorter orders
+are excluded by the termination tests, and there is no surviving
+prefix of size twelve. Reversal proves the dual statement.
+\end{proof}
+
+\begin{corollary}
+Theorem~\ref{thm:local} applies inside a module when both counts and
+the absence of a least element are measured internally. It also
+implies balance for every finite 5-thin non-chain.
+\end{corollary}
+\begin{proof}
+The first assertion follows from uniformity on a module. For the
+second, repeatedly strip a least element while one exists. Each
+occupies a forced initial position and its deletion preserves the
+uniform law on the remainder. A non-chain stays a non-chain since
+the deleted element is comparable with all others. The nonempty
+remainder satisfies~\eqref{eq:local} and has no least element.
+\end{proof}
+
+
+\clearpage
+\section{Scope of the finite verification}\label{sec:verification}
+
+The proofs separate the reduction to finite inequalities from their
+evaluation. In particular, the radial argument, the continuous
+interval inequality, both endpoint reductions for deadlines, the
+conditional laws and the cancellation of the single-deletion
+marginals are analytic. The scripts check the finite assertions in
+the middle part of the table. They do not constitute a formal
+verification of the analytic proofs.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}
+                    >{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\toprule
+Argument or file & Scope\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Analytic and combinatorial arguments}}\\
+Sections~\ref{sec:exchange}--\ref{sec:struct}
+ & Exchange, volume and rank identities, the reduction to the stated
+ finite domains, and all implications from the finite inequalities.
+ Theorem~\ref{thm:struct} uses no computation.\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Exact finite calculations}}\\
+\file{geometry} & Rational comparisons for the logarithmic majorant
+ and the geometric sums in Section~\ref{sec:packing}.\\
+\file{deadlines} & \(2\,380,\ 3\,876,\ 7\,315\) lists for four, five
+ and six minima, respectively, with every permutation covered by the
+ path recurrence.\\
+\file{slots} & \(133\,988\) integer inequalities on all ordered
+ interval pairs and consecutive edges for \(5\le h\le8\).\\
+\file{antichain} & \(8,\ 273,\ 37\,960\) patterns with splits for
+ \(h=2,3,4\). All \(17\) and \(19\) possible moment indices for
+ \(h=9,10\), respectively.\\
+\file{height} & \(27\,514\) patterns in Section~\ref{sec:terminal}.
+ All \(27\,512\) non-chains receive a pair test. Only the \(427\)
+ acyclic non-chains receive the second count.\\
+\file{prefix} & Twelve levels of the local degree search, with
+ termination and common-distribution tests. Its counting routine is
+ shared with the two preceding files.\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Controls and independent small checks}}\\
+\file{extensions} & \(5\,231\) natural orders through size six, with
+ direct permutations through five. The small enumeration also ends
+ the separate height-two argument.\\
+\file{windows} & \(80\) small chain windows and \(24\,143\)
+ instances of the insertion lower bound.\\
+\file{obstructions} & Five larger structural examples, with explicit
+ pair counts on the three of sizes \(42,44,46\).\\
+Other controls & An interval mesh of step \(1/16\), \(407\) natural
+ orders through size five for geometric checks, direct insertion
+ tests and negative controls.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mesh tests~\eqref{eq:interval} only at its grid points. The
+negative controls include an invalid slot coefficient, a missing
+terminal penalty and a cycle of ordinary majority comparisons.
+For the small marked antichains an alternative count is made every
+\(173\)rd pattern starting with the first. The full prefix search
+proves the finite assertion used for Theorem~\ref{thm:local} only.
+The two main theorems use its counting recurrence independently of
+that search.
+
+\section*{Author Contributions and Use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{9pt}
+
+\bibitem{Aires}
+M.~Aires,
+\emph{Proof of the Kahn Saks conjecture},
+preprint (2026),
+\href{https://arxiv.org/abs/2609.30895}{arXiv:2609.30895}.
+
+\bibitem{ACPP}
+M.~Aires, S.~H.~Chan, I.~Pak and G.~Panova,
+\emph{Breaking the infinite barrier in the \(1/3\)--\(2/3\) conjecture},
+preprint (2026),
+\href{https://arxiv.org/abs/2609.30888}{arXiv:2609.30888}.
+
+\bibitem{BC}
+M.~Bai and S.~H.~Chan,
+\emph{A finite roadmap to the \(1/3\)--\(2/3\) conjecture},
+preprint (2026),
+\href{https://hexagonmath.org/2612.01981v2}{Hexagon 2612.01981}.
+
+\bibitem{Ball}
+K.~Ball,
+\doi{10.4064/sm-88-1-69-84}{Logarithmically concave functions and
+sections of convex sets in \(\mathbb R^n\)},
+\emph{Studia Math.} \textbf{88} (1988), no.~1, 69--84.
+
+\bibitem{BFT}
+G.~R.~Brightwell, S.~Felsner and W.~T.~Trotter,
+\doi{10.1007/BF01110378}{Balancing pairs and the cross product conjecture},
+\emph{Order} \textbf{12} (1995), no.~4, 327--349.
+
+\bibitem{BW}
+G.~Brightwell and C.~Wright,
+\doi{10.1137/0405037}{The \(1/3\)--\(2/3\) conjecture for 5-thin posets},
+\emph{SIAM J. Discrete Math.} \textbf{5} (1992), no.~4, 467--474.
+
+\bibitem{CP}
+S.~H.~Chan and I.~Pak,
+\doi{10.4171/EMSS/97}{Linear extensions of finite posets},
+\emph{EMS Surv. Math. Sci.}, published online (2025),
+\href{https://arxiv.org/abs/2311.02743}{arXiv:2311.02743}.
+
+\bibitem{Correia}
+T.~Correia,
+\emph{Sharp height-3, bounded-height, and extremal-layer thresholds
+for the \(1/3\)--\(2/3\) conjecture},
+preprint (December 2026),
+\doi{10.5281/zenodo.25094715}{doi:10.5281/zenodo.25094715}.
+
+\bibitem{EHS}
+P.~Edelman, T.~Hibi and R.~P.~Stanley,
+\doi{10.1007/BF00341632}{A recurrence for linear extensions},
+\emph{Order} \textbf{6} (1989), no.~1, 15--18.
+
+\bibitem{Fathi}
+K.~Fathi,
+\emph{Gold certificates and balanced pairs: selection, conditional
+inequalities, and the one-third--two-thirds conjecture},
+preprint (2026), \href{https://aixiv.online/abs/2611.00391}{aiXiv:2611.00391},
+\doi{10.5281/zenodo.23933091}{doi:10.5281/zenodo.23933091}.
+
+\bibitem{Fredman}
+M.~L.~Fredman,
+\doi{10.1016/0304-3975(76)90078-5}{How good is the information theory
+bound in sorting?}
+\emph{Theoret. Comput. Sci.} \textbf{1} (1976), no.~4, 355--361.
+
+\bibitem{Friedman}
+J.~Friedman,
+\doi{10.1137/0222007}{A note on poset geometries},
+\emph{SIAM J. Comput.} \textbf{22} (1993), no.~1, 72--78.
+
+\bibitem{Gupta}
+A.~Gupta,
+\emph{Balance constants, majority cycles, and the gold partition
+conjecture through fourteen elements},
+preprint (2026), \href{https://arxiv.org/abs/2607.23926}{arXiv:2607.23926}.
+
+\bibitem{Heilman}
+S.~Heilman,
+\emph{The \(1/3\)--\(2/3\) conjecture by early prefixes and conditional
+insertion}, preprint (December 2026),
+\href{https://hexagonmath.org/2612.02085v1}{Hexagon 2612.02085}.
+
+\newpage
+
+\bibitem{KS}
+J.~Kahn and M.~Saks,
+\doi{10.1007/BF00565647}{Balancing poset extensions},
+\emph{Order} \textbf{1} (1984), no.~2, 113--126.
+
+\bibitem{Kis}
+S.~S.~Kislitsyn,
+\doi{10.1007/BF01111312}{A finite partially ordered set and its
+corresponding set of permutations},
+\emph{Math. Notes} \textbf{4} (1968), no.~5, 798--801.
+
+\bibitem{KR}
+D.~J.~Kleitman and B.~L.~Rothschild,
+\doi{10.1090/S0002-9947-1975-0369090-9}{Asymptotic enumeration of partial
+orders on a finite set},
+\emph{Trans. Amer. Math. Soc.} \textbf{205} (1975), 205--220.
+
+\bibitem{Linial}
+N.~Linial,
+\doi{10.1137/0213049}{The information-theoretic bound is good for merging},
+\emph{SIAM J. Comput.} \textbf{13} (1984), no.~4, 795--801.
+
+\bibitem{Split}
+\texttt{mathematics.distributed.systems},
+\href{https://mathematics.distributed.systems/proofs/open-poset-one-third-two-thirds/SplitPosetBalance.lean}{\emph{SplitPosetBalance.lean}},
+formal statements and proofs for split and block-split posets,
+\href{https://mathematics.distributed.systems/problems/open-poset-one-third-two-thirds.html}{project page}.
+
+\bibitem{Pec06}
+M.~Peczarski,
+\doi{10.1007/s11083-006-9033-1}{The gold partition conjecture},
+\emph{Order} \textbf{23} (2006), no.~1, 89--95.
+
+\bibitem{Pec08}
+M.~Peczarski,
+\doi{10.1007/s11083-008-9081-9}{The gold partition conjecture for 6-thin posets},
+\emph{Order} \textbf{25} (2008), no.~2, 91--103.
+
+\bibitem{Sta}
+G.~Stachowiak,
+\doi{10.1007/BF00563525}{A relation between the comparability graph
+and the number of linear extensions},
+\emph{Order} \textbf{6} (1989), no.~3, 241--244.
+
+\bibitem{Stanley}
+R.~P.~Stanley,
+\doi{10.1007/BF02187680}{Two poset polytopes},
+\emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+
+\bibitem{TGF}
+W.~T.~Trotter, W.~V.~Gehrlein and P.~C.~Fishburn,
+\doi{10.1007/BF00419038}{Balance theorems for height-2 posets},
+\emph{Order} \textbf{9} (1992), no.~1, 43--53.
+
+\bibitem{Zag12}
+I.~Zaguia,
+\doi{10.37236/2345}{The \(1/3\)--\(2/3\) conjecture for \(N\)-free ordered sets},
+\emph{Electron. J. Combin.} \textbf{19} (2012), no.~2, Paper~29.
+
+\bibitem{Zag}
+I.~Zaguia,
+\doi{10.1007/s11083-018-9469-0}{The \(1/3\)--\(2/3\) conjecture for
+ordered sets whose cover graph is a forest},
+\emph{Order} \textbf{36} (2019), no.~2, 335--347.
+Preprint (2016), \href{https://arxiv.org/abs/1610.00809}{arXiv:1610.00809}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,32 @@
+{
+  "title": "Balanced pairs in posets of height at most three and in prescribed antichains",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-15",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Corresponding author Qian Peng (qianpeng@student.unimelb.edu.au).",
+  "description": "<p>Every finite non-chain poset of height at most three contains two elements whose relative order in a uniformly random linear extension has probability between one third and two thirds, inclusive. Height counts the elements of a longest chain. The result holds for all finite orders without a size cutoff.</p><p>At arbitrary height, a prescribed antichain of size h at least two contains such a pair if the shortest interval containing all ranks available to its members has at most 2h &minus; 1 positions. Its length is the order size minus the minimum strict predecessor count and the minimum strict successor count on the antichain. The minima may occur at different vertices. A four-element example shows that 2h positions do not suffice in general.</p><p>Further results cover non-chains partitioned into a chain and a weak order with arbitrary cross-comparisons, non-chains that become series-parallel after deleting at most one vertex, and nonempty posets with no least element in which every vertex with at most fifteen predecessors has at most five incomparable partners. The last criterion also holds in dual form.</p>",
+  "keywords": [
+    "finite posets",
+    "linear extensions",
+    "balanced pairs",
+    "antichains",
+    "order polytopes"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/poset-height3-one-third-two-thirds",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}
